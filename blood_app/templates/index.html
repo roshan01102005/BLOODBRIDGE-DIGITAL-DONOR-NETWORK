@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Blood Bank System</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'img/favicon.png' %}" rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/animate.css/animate.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/remixicon/remixicon.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <!-- =======================================================
+
+  ======================================================== -->
+  <link rel='stylesheet' type='text/css' href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+  <link rel='stylesheet' type='text/css' href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.dataTables.min.css">
+
+  <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+  <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+  <script src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      $('#example').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+          'copyHtml5',
+          'excelHtml5',
+          'csvHtml5',
+          'pdfHtml5'
+        ]
+      });
+    });
+  </script>
+
+
+</head>
+
+<body>
+
+  <!-- ======= Top Bar ======= -->
+  <!-- <div id="topbar" class="d-flex align-items-center fixed-top">
+    <div class="container d-flex justify-content-between">
+      <div class="contact-info d-flex align-items-center">
+        <i class="bi bi-envelope"></i> <a href="mailto:contact@example.com">contact@example.com</a>
+        <i class="bi bi-phone"></i> +91 1234567890
+      </div>
+      <div class="d-none d-lg-flex social-links align-items-center">
+        <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></i></a>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top">
+    <div class="container d-flex align-items-center">
+
+      <h1 class="logo me-auto"><a href="index.html">Blood-Bridge System</a></h1>
+
+      {% if request.user.is_staff %}
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="{% url 'admin_home' %}">Home</a></li>
+          <li class="dropdown"><a href="#"><span>Category</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/add_category">Add Blood Category</a></li>
+              <li><a href="/view_category">View Blood Category</a></li>
+
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>Blood Donation</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/request_blood">Request for Blood</a></li>
+              <li><a href="/donator_blood">Donate for Blood</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+
+            <a href="#" class="appointment-btn scrollto" style="color: #fff;"><span
+                class="d-none d-md-inline">Welcome,</span> {{request.user.username}} <i
+                class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="{% url 'change_password' %}">Password</a></li>
+              <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            </ul>
+          </li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+      {% elif request.user.is_authenticated %}
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="{% url 'home' %}">Home</a></li>
+          <li><a class="nav-link scrollto" href="/profile">My Detail</a></li>
+
+          <li class="dropdown"><a href="#"><span>Blood Donation</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="/search_blood">Search Blood</a></li>
+              <li><a href="/donate_blood">Donate Blood</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown"><a href="#"><span>Hello,{{request.user.username}}</span> <i
+                class="bi bi-chevron-down"></i></a>
+            <ul>
+
+              <li><a href="{% url 'change_password' %}">Password</a></li>
+              <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            </ul>
+          </li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+
+      {% else %}
+
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="/#hero">Home</a></li>
+          <li><a class="nav-link scrollto" href="/#about">About</a></li>
+
+          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <!-- Admin Login and User Login Personal use remove 172-174 -->
+          <!-- <li class="dropdown">
+              
+          <a href="#" class="appointment-btn scrollto" style="color: #fff;"><span class="d-none d-md-inline">Login</span> <i class="bi bi-chevron-down"></i></a>
+          <ul>
+            <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+            <li><a href="{% url 'login' %}">User Login</a></li>
+
+          </ul>
+        </li> -->
+          <li class="dropdown">
+            <a href="{% url 'login' %}" class="appointment-btn scrollto" style="color: #fff;"><span
+                class="d-none d-md-inline">Login</span></a>
+          </li>
+        </ul>
+      </nav>
+      {% endif %}
+
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <div class="mt-5 mb-5" style="margin-top:14%">
+    {% block body %}
+    {% endblock %}
+  </div>
+
+
+  <footer id="footer">
+
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6 footer-contact">
+            <h3>Blood-Bridge</h3>
+            <p>
+              Hyderabad <br>
+              Telangana 500081<br>
+              India <br><br>
+              <strong>Phone:</strong> +91 9999911111<br>
+              <strong>Email:</strong> Blood-Bridgeinfo@gmail.com<br>
+            </p>
+          </div>
+
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Services</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Terms of service</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Privacy policy</a></li>
+            </ul>
+          </div>
+
+
+
+          <div class="col-lg-4 col-md-6 footer-newsletter">
+            <h4>Join Our Newsletter</h4>
+            <p>Blood-Bridge Bank needs include health promotion, preventive care (immunization, general health
+              screening).</p>
+            <form action="" method="post">
+              <input type="email" name="email"><input type="submit" value="Subscribe">
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container d-md-flex py-4">
+
+      <div class="me-md-auto text-center text-md-start">
+        <div class="copyright">
+          &copy; Copyright <strong><span>2026 Blood-Bridge Bank</span></strong>. All rights reserved
+        </div>
+        <div class="credits">
+          <!-- All the links in the footer should remain intact. -->
+          <!-- You can delete the links only if you purchased the pro version. -->
+          <!-- Licensing information: https://bootstrapmade.com/license/ -->
+          <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/medilab-free-medical-bootstrap-theme/ -->
+
+        </div>
+      </div>
+      <div class="social-links text-center text-md-right pt-3 pt-md-0">
+        <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+        <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+        <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+        <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
+        <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/purecounter/purecounter.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% for i in messages %}
+  <script>
+    alert('{{i}}');
+  </script>
+  {% endfor %}
+
+  <!-- BEGIN: Easy AI Doctor Chatbox (copy everything) -->
+  <style>
+    /* Chat widget styles - paste into page head or before </body> */
+    #ai-chat-widget {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 320px;
+      max-width: 92vw;
+      z-index: 99999;
+      font-family: Arial, sans-serif;
+    }
+
+    #ai-chat-toggle {
+      background: #b30000;
+      color: #fff;
+      border-radius: 28px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #ai-chat-panel {
+      width: 100%;
+      height: 420px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #ai-chat-header {
+      background: #b30000;
+      color: #fff;
+      padding: 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #ai-chat-messages {
+      padding: 12px;
+      flex: 1;
+      overflow: auto;
+      background: #fafafa;
+    }
+
+    .ai-msg {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      max-width: 86%;
+    }
+
+    .ai-msg.user {
+      margin-left: auto;
+      background: #e6ffe6;
+      text-align: right;
+    }
+
+    .ai-msg.bot {
+      margin-right: auto;
+      background: #f1f1f1;
+      text-align: left;
+    }
+
+    #ai-chat-input-wrap {
+      display: flex;
+      border-top: 1px solid #eee;
+    }
+
+    #ai-chat-input {
+      flex: 1;
+      border: 0;
+      padding: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #ai-chat-send {
+      background: #b30000;
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    #ai-close {
+      background: transparent;
+      color: #fff;
+      border: 0;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .ai-small {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    @media (max-width:420px) {
+      #ai-chat-panel {
+        height: 60vh;
+      }
+    }
+  </style>
+
+  <div id="ai-chat-widget">
+    <!-- Toggle / closed state -->
+    <div id="ai-chat-toggle" title="Open Doctor Chat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2a7 7 0 00-7 7v1H4v6h16v-6h-1V9a7 7 0 00-7-7z" stroke="#fff" stroke-width="1.2"
+          stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div>Doctor (AI)</div>
+    </div>
+
+    <!-- Chat panel (hidden initially) -->
+    <div id="ai-chat-panel" style="display:none; margin-top:10px;">
+      <div id="ai-chat-header">
+        <div>Doctor (AI)</div>
+        <div>
+          <button id="ai-close" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="ai-chat-messages" aria-live="polite"></div>
+
+      <div style="padding:8px 10px;">
+        <div class="ai-small">This assistant gives general advice only. Not a replacement for professional care.</div>
+      </div>
+
+      <div id="ai-chat-input-wrap">
+        <input id="ai-chat-input" placeholder="Type symptoms or ask health question..." />
+        <button id="ai-chat-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Elements
+      const toggle = document.getElementById('ai-chat-toggle');
+      const panel = document.getElementById('ai-chat-panel');
+      const closeBtn = document.getElementById('ai-close');
+      const messages = document.getElementById('ai-chat-messages');
+      const input = document.getElementById('ai-chat-input');
+      const send = document.getElementById('ai-chat-send');
+
+      // Open/close behavior
+      toggle.addEventListener('click', () => { panel.style.display = 'flex'; toggle.style.display = 'none'; setTimeout(() => input.focus(), 300); showBotWelcome(); });
+      closeBtn.addEventListener('click', () => { panel.style.display = 'none'; toggle.style.display = 'flex'; });
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send.click(); });
+
+      // Add message helper
+      function addMessage(text, from = 'bot') {
+        const el = document.createElement('div');
+        el.className = 'ai-msg ' + (from === 'user' ? 'user' : 'bot');
+        el.innerText = text;
+        messages.appendChild(el);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      // Predefined simple Q&A map (customize easily)
+      const QA = [
+        { q: /^(hi|hello|hey|\bhey doctor\b)/i, a: "Hello! I can provide basic health advice. Describe your symptoms briefly (e.g., fever, headache, bleeding). If it's an emergency, call local emergency services." },
+        { q: /fever|temperature|hot|chills/i, a: "For fever: rest, stay hydrated, use paracetamol if needed. If temperature > 39°C or lasts more than 48 hours, see a doctor." },
+        { q: /headache|head pain/i, a: "For headache: rest, hydrate, avoid bright lights. If severe or with vision change / vomiting / unconsciousness, seek urgent care." },
+        { q: /bleed|bleeding|blood/i, a: "If bleeding heavily, apply direct pressure, elevate the limb, and seek emergency help immediately. For small cuts, clean with water and apply pressure and bandage." },
+        { q: /stomach|abdominal|stomachache/i, a: "For stomach pain: try light fluids and rest. If pain is severe, persistent, or with fever/vomiting, consult a doctor." },
+        { q: /covid|cough|sore throat/i, a: "For cough or sore throat: rest, fluids, warm salt gargles. If breathing is difficult or you have high fever, get medical attention." },
+        { q: /emergency|urgent|collapse|unconscious/i, a: "This sounds urgent. Please call your local emergency number or go to the nearest emergency department immediately." },
+        { q: /thank|thanks|thx/i, a: "You're welcome. If you have more questions, ask me." }
+      ];
+
+      // Default fallback reply
+      const FALLBACK = "I'm sorry, I don't have enough info. Try describing symptoms in one line (example: 'I have fever and headache'). For emergencies, contact local emergency services.";
+
+      // Simple function to find reply from QA
+      function getBotReply(text) {
+        if (!text || text.trim().length === 0) return "Please type your question.";
+        for (const item of QA) {
+          if (item.q.test(text)) return item.a;
+        }
+        return FALLBACK;
+      }
+
+      // Welcome message on first open
+      let welcomed = false;
+      function showBotWelcome() {
+        if (!welcomed) {
+          addMessage("Hello! I'm a virtual assistant. I can give basic medical advice and first-aid tips. Type your problem or symptom.", 'bot');
+          welcomed = true;
+        }
+      }
+
+      // Send handler
+      send.addEventListener('click', () => {
+        const text = input.value.trim();
+        if (!text) return;
+        addMessage(text, 'user');
+        input.value = '';
+        // Simulate typing delay
+        setTimeout(() => {
+          try {
+            // Replace this with API call later if needed
+            const reply = getBotReply(text);
+            addMessage(reply, 'bot');
+          } catch (err) {
+            addMessage('Sorry, something went wrong.', 'bot');
+          }
+        }, 600);
+      });
+
+      // Optional: initial small hint message
+      // addMessage("Need help? Click here and ask me about symptoms or first-aid.", 'bot');
+
+    })();
+  </script>
+  <!-- END: Easy AI Doctor Chatbox -->
+
+</body>
+
+</html>

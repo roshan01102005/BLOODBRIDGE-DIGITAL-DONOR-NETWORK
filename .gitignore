@@ -1,0 +1,48 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+env/
+venv/
+ENV/
+venv.bak/
+dist/
+build/
+pip-wheel-metadata/
+*.egg-info/
+\.pytest_cache/
+db.sqlite3
+*.sqlite3
+media/
+.env
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.pyc
+coverage/
+htmlcov/
+node_modules/
+coverage.xml
+*.cover
+*.db
+/.ropeproject# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+
+# IDE settings
+.idea/
+
+# Django database
+db.sqlite3
+
+# Media files
+media/
