@@ -63,3 +63,16 @@ To access the admin panel, navigate to: `http://127.0.0.1:8000/admin/` or `http:
 ## License
 
 Distributed under the MIT License.
+
+----------------------
+
+cd Blood-Bank-System-main  
+
+
+dir
+
+
+python manage.py runserver
+
+
+

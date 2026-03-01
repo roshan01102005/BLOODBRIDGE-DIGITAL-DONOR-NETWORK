@@ -45,4 +45,5 @@ urlpatterns = [
     path('donator_blood', donator_blood, name='donator_blood'),
     # Removed history, order, and payment endpoints as requested
     path('delete_user/<int:pid>', delete_user, name='delete_user'),
+    path('doctor_chat', doctor_chat, name='doctor_chat'),
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

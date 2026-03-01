@@ -2,13 +2,16 @@ from ast import Or
 from email import message
 import imp
 import re
+import json
+import urllib.request
 from tokenize import group
 from unicodedata import category
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from .models import *
 from django.contrib import messages
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 
 # Create your views here.
 def Home(request):
@@ -276,3 +279,89 @@ def change_order_status(request,pid):
         data.save()
     messages.success(request, "Order Status changed successfully")
     return redirect('all_order')
+
+
+# ─────────────────────────────────────────────
+#  Blood Bank Chatbot (Rule-Based, No API Key)
+# ─────────────────────────────────────────────
+CHAT_RULES = [
+    {
+        'keywords': ['hello', 'hi', 'hey', 'greet', 'good morning', 'good afternoon', 'good evening'],
+        'reply': "👋 Hello! Welcome to Blood-Bridge Blood Bank.\nI can help you with:\n• Blood donation information\n• Blood group compatibility\n• Eligibility to donate\n• Iron & nutrition tips\n• Emergency first-aid\nHow can I assist you today?"
+    },
+    {
+        'keywords': ['donate', 'donation', 'donor', 'give blood'],
+        'reply': "🩸 Blood Donation Information:\n• You must be 18–65 years old\n• Minimum weight: 50 kg\n• Hemoglobin: ≥ 12.5 g/dL\n• You can donate every 3 months (whole blood)\n• Stay hydrated and eat well before donating\n• Rest for 10–15 minutes after donation\nThank you for considering donating blood — you save lives! 💪"
+    },
+    {
+        'keywords': ['blood group', 'blood type', 'a positive', 'a negative', 'b positive', 'b negative',
+                     'ab positive', 'ab negative', 'o positive', 'o negative', 'rh factor', 'compatible'],
+        'reply': "🧬 Blood Group Compatibility:\n• O− is the universal donor (all groups can receive)\n• AB+ is the universal recipient (can receive all groups)\n• Always match blood type before transfusion\n• Rh factor (+ or −) must also be considered\nCommon groups: A, B, AB, O — each with + or − Rh factor.\nConsult your doctor for transfusion decisions."
+    },
+    {
+        'keywords': ['anemia', 'anaemia', 'low hemoglobin', 'low haemoglobin', 'iron deficiency', 'iron'],
+        'reply': "💊 Anemia & Iron Deficiency:\n• Symptoms: fatigue, pale skin, dizziness, shortness of breath\n• Eat iron-rich foods: spinach, beans, red meat, lentils\n• Vitamin C helps absorb iron (e.g., orange juice with meals)\n• Take iron supplements only as prescribed by a doctor\n• Get a blood test (CBC) to confirm anemia\nPlease consult a doctor for proper diagnosis and treatment."
+    },
+    {
+        'keywords': ['eligib', 'can i donate', 'who can donate', 'qualif', 'allowed to donate'],
+        'reply': "✅ Eligibility to Donate Blood:\n• Age: 18–65 years\n• Weight: at least 50 kg\n• Good general health\n• No recent surgery or illness\n• No tattoo/piercing in the last 6 months\n• Not pregnant or breastfeeding\n• No hepatitis, HIV, or serious infections\nIf unsure, visit your nearest blood bank for a free check-up!"
+    },
+    {
+        'keywords': ['after donation', 'post donation', 'after giving blood', 'after donate'],
+        'reply': "🧃 After Donating Blood:\n• Drink plenty of water and fluids\n• Avoid heavy exercise for 24 hours\n• Eat a nutritious meal\n• Keep the bandage on for at least 1 hour\n• If you feel dizzy, lie down and raise your legs\n• Avoid alcohol for 24 hours\nFull blood volume is usually replenished within 48 hours."
+    },
+    {
+        'keywords': ['fever', 'temperature', 'flu', 'cold', 'infection', 'sick', 'illness'],
+        'reply': "🌡️ Fever & Common Illness:\n• Normal body temperature: 36–37.5°C (97–99.5°F)\n• Stay hydrated — drink 8+ glasses of water\n• Rest and avoid strenuous activity\n• Take paracetamol for mild fever (as directed)\n• See a doctor if fever exceeds 39°C or lasts more than 3 days\n• Do NOT donate blood if you are unwell\nAlways consult a healthcare professional for medical advice."
+    },
+    {
+        'keywords': ['emergency', 'bleeding', 'accident', 'shock', 'first aid', 'first-aid', 'wound'],
+        'reply': "🚑 Emergency First-Aid:\n• **Bleeding**: Apply firm pressure with a clean cloth. Don't remove it — add more cloth on top.\n• **Shock**: Lay the person down, elevate legs, keep warm.\n• **Unconscious**: Check breathing. Place in recovery position.\n• **Burns**: Cool with running water for 10+ minutes.\n⚠️ CALL EMERGENCY SERVICES (108 / 112) IMMEDIATELY for serious emergencies!\nDo not delay — every second counts."
+    },
+    {
+        'keywords': ['hemophilia', 'sickle cell', 'thalassemia', 'leukemia', 'blood disorder', 'clotting'],
+        'reply': "🔬 Blood Disorders:\n• **Hemophilia**: Blood doesn't clot properly — avoid injury, use prescribed clotting factors.\n• **Sickle Cell Disease**: Abnormal red blood cells — stay hydrated, avoid cold/stress.\n• **Thalassemia**: Genetic disorder — may require regular transfusions.\n• **Leukemia**: Blood cancer — requires immediate specialist care.\nAll blood disorders require specialist medical management. Please consult a hematologist."
+    },
+    {
+        'keywords': ['nutrition', 'food', 'diet', 'eat', 'vitamin', 'b12', 'folate', 'folic acid'],
+        'reply': "🥗 Nutrition for Blood Health:\n• **Iron**: Red meat, spinach, lentils, beans, tofu\n• **Vitamin B12**: Eggs, dairy, fish, fortified cereals\n• **Folate**: Leafy greens, oranges, whole grains\n• **Vitamin C**: Citrus fruits (boosts iron absorption)\n• Stay hydrated — 8–10 glasses of water daily\nA balanced diet keeps your blood healthy and improves haemoglobin levels!"
+    },
+    {
+        'keywords': ['thank', 'thanks', 'bye', 'goodbye', 'see you'],
+        'reply': "😊 You're welcome! Stay healthy and take care.\nRemember, donating blood saves lives. 🩸\nFeel free to return anytime you have questions. Goodbye!"
+    },
+]
+
+DEFAULT_REPLY = (
+    "🤔 I'm not sure about that specific question.\n\n"
+    "I can help you with:\n"
+    "• 🩸 Blood donation eligibility & tips\n"
+    "• 🧬 Blood group types & compatibility\n"
+    "• 💊 Iron deficiency & anemia\n"
+    "• 🌡️ Common symptoms & first-aid\n"
+    "• 🥗 Nutrition for blood health\n\n"
+    "Please rephrase your question or choose a topic above!"
+)
+
+
+@csrf_exempt
+def doctor_chat(request):
+    """Simple rule-based chatbot — no API key needed."""
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST required'}, status=405)
+
+    try:
+        body = json.loads(request.body)
+        user_message = body.get('message', '').strip().lower()
+
+        if not user_message:
+            return JsonResponse({'reply': 'Please type a question.'}, status=200)
+
+        for rule in CHAT_RULES:
+            if any(kw in user_message for kw in rule['keywords']):
+                return JsonResponse({'reply': rule['reply']})
+
+        return JsonResponse({'reply': DEFAULT_REPLY})
+
+    except Exception as e:
+        return JsonResponse({'reply': f'Sorry, an error occurred: {str(e)}'}, status=200)

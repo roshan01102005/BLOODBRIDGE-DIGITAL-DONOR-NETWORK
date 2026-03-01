@@ -272,233 +272,701 @@
   </script>
   {% endfor %}
 
-  <!-- BEGIN: Easy AI Doctor Chatbox (copy everything) -->
+  <!-- BEGIN: Advanced AI Doctor Chatbot (Gemini AI) -->
   <style>
-    /* Chat widget styles - paste into page head or before </body> */
-    #ai-chat-widget {
+    /* ── Chatbot Widget ── */
+    #dr-ai-widget {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      width: 320px;
-      max-width: 92vw;
+      right: 24px;
+      bottom: 24px;
       z-index: 99999;
-      font-family: Arial, sans-serif;
+      font-family: 'Poppins', Arial, sans-serif;
     }
 
-    #ai-chat-toggle {
-      background: #b30000;
+    /* ── Launch Button ── */
+    #dr-ai-fab {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c0392b, #8e1010);
       color: #fff;
-      border-radius: 28px;
-      padding: 10px 14px;
+      border: none;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
       display: flex;
       align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(192, 57, 43, 0.55);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    #dr-ai-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 32px rgba(192, 57, 43, 0.7);
+    }
+
+    #dr-ai-fab svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    /* Pulse ring animation */
+    #dr-ai-fab::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 3px solid rgba(192, 57, 43, 0.45);
+      animation: drPulse 2s ease-out infinite;
+    }
+
+    @keyframes drPulse {
+      0% {
+        transform: scale(0.9);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Tooltip badge */
+    #dr-ai-badge {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      background: #c0392b;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+      animation: drBadgePop 0.4s cubic-bezier(.18, .89, .32, 1.28);
+    }
+
+    @keyframes drBadgePop {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ── Chat Panel ── */
+    #dr-ai-panel {
+      width: 370px;
+      max-width: 94vw;
+      height: 540px;
+      max-height: 80vh;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      margin-bottom: 12px;
+      transform-origin: bottom right;
+      animation: drPanelIn 0.35s cubic-bezier(.18, .89, .32, 1.28);
+    }
+
+    @keyframes drPanelIn {
+      from {
+        opacity: 0;
+        transform: scale(0.7) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Header */
+    #dr-ai-header {
+      background: linear-gradient(135deg, #c0392b, #8e1010);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #dr-ai-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #dr-ai-avatar svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    #dr-ai-title {
+      flex: 1;
+    }
+
+    #dr-ai-title h4 {
+      color: #fff;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    #dr-ai-title span {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+    }
+
+    #dr-ai-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4cff8f;
+      box-shadow: 0 0 6px #4cff8f;
+      animation: drBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes drBlink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    #dr-ai-close-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    #dr-ai-close-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Quick suggestions */
+    #dr-ai-suggestions {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px 4px;
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+
+    #dr-ai-suggestions::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dr-chip {
+      background: #fce4e4;
+      color: #8e1010;
+      border: 1px solid #f0a0a0;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .dr-chip:hover {
+      background: #f5b5b5;
+    }
+
+    /* Messages area */
+    #dr-ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f9f9f9;
+    }
+
+    #dr-ai-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #dr-ai-messages::-webkit-scrollbar-thumb {
+      background: #ddd;
+      border-radius: 4px;
+    }
+
+    .dr-msg-row {
+      display: flex;
+      align-items: flex-end;
       gap: 8px;
     }
 
-    #ai-chat-panel {
-      width: 100%;
-      height: 420px;
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      display: flex;
-      flex-direction: column;
+    .dr-msg-row.user {
+      flex-direction: row-reverse;
     }
 
-    #ai-chat-header {
-      background: #b30000;
-      color: #fff;
-      padding: 10px;
-      font-weight: 700;
+    .dr-msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c0392b, #8e1010);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      color: #fff;
+      font-weight: 700;
     }
 
-    #ai-chat-messages {
-      padding: 12px;
-      flex: 1;
-      overflow: auto;
-      background: #fafafa;
+    .dr-msg-avatar.user-av {
+      background: linear-gradient(135deg, #444, #222);
     }
 
-    .ai-msg {
-      margin: 8px 0;
-      padding: 8px 10px;
-      border-radius: 8px;
-      max-width: 86%;
+    .dr-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
     }
 
-    .ai-msg.user {
-      margin-left: auto;
-      background: #e6ffe6;
+    .dr-bubble.bot {
+      background: #fff;
+      border: 1px solid #eee;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      color: #333;
+    }
+
+    .dr-bubble.user {
+      background: linear-gradient(135deg, #c0392b, #8e1010);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .dr-bubble ul {
+      padding-left: 16px;
+      margin: 6px 0 0;
+    }
+
+    .dr-bubble li {
+      margin-bottom: 3px;
+    }
+
+    .dr-timestamp {
+      font-size: 10px;
+      color: #aaa;
+      margin-top: 2px;
       text-align: right;
     }
 
-    .ai-msg.bot {
-      margin-right: auto;
-      background: #f1f1f1;
-      text-align: left;
-    }
-
-    #ai-chat-input-wrap {
+    /* Typing indicator */
+    #dr-typing {
       display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .dr-typing-bubble {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dr-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c0392b;
+      opacity: 0.5;
+      animation: drTypeDot 1.2s ease-in-out infinite;
+    }
+
+    .dr-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dr-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes drTypeDot {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.5;
+      }
+
+      30% {
+        transform: translateY(-6px);
+        opacity: 1;
+      }
+    }
+
+    /* Disclaimer */
+    #dr-ai-disclaimer {
+      padding: 6px 14px;
+      font-size: 10px;
+      color: #999;
+      background: #fafafa;
+      border-top: 1px solid #f0f0f0;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    /* Input area */
+    #dr-ai-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
       border-top: 1px solid #eee;
-    }
-
-    #ai-chat-input {
-      flex: 1;
-      border: 0;
-      padding: 10px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    #ai-chat-send {
-      background: #b30000;
-      color: #fff;
-      border: 0;
       padding: 10px 14px;
-      cursor: pointer;
+      background: #fff;
+      flex-shrink: 0;
     }
 
-    #ai-close {
-      background: transparent;
+    #dr-ai-input {
+      flex: 1;
+      border: 1.5px solid #eee;
+      border-radius: 24px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+      resize: none;
+      line-height: 1.4;
+    }
+
+    #dr-ai-input:focus {
+      border-color: #c0392b;
+    }
+
+    #dr-ai-send {
+      margin-left: 8px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c0392b, #8e1010);
+      border: none;
+      cursor: pointer;
       color: #fff;
-      border: 0;
-      font-size: 18px;
-      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      flex-shrink: 0;
     }
 
-    .ai-small {
-      font-size: 12px;
-      color: #666;
-      margin-top: 4px;
+    #dr-ai-send:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 14px rgba(192, 57, 43, 0.5);
     }
 
-    @media (max-width:420px) {
-      #ai-chat-panel {
-        height: 60vh;
+    #dr-ai-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #dr-ai-send svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 420px) {
+      #dr-ai-panel {
+        width: 96vw;
+        height: 70vh;
       }
     }
   </style>
 
-  <div id="ai-chat-widget">
-    <!-- Toggle / closed state -->
-    <div id="ai-chat-toggle" title="Open Doctor Chat">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2a7 7 0 00-7 7v1H4v6h16v-6h-1V9a7 7 0 00-7-7z" stroke="#fff" stroke-width="1.2"
-          stroke-linecap="round" stroke-linejoin="round" />
+  <div id="dr-ai-widget">
+    <!-- FAB button (shown when closed) -->
+    <button id="dr-ai-fab" title="Chat with Blood Bank Assistant" aria-label="Open Blood Bank Chat">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2h6a1 1 0 011 1v1h1a2 2 0 012 2v5a7 7 0 01-7 7H12a7 7 0 01-7-7V6a2 2 0 012-2h1V3a1 1 0 011-1z"
+          fill="rgba(255,255,255,0.9)" />
+        <path d="M12 10v4M10 12h4" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round" />
       </svg>
-      <div>Doctor (AI)</div>
-    </div>
+    </button>
+    <div id="dr-ai-badge">🩺 Blood Bank Help</div>
 
     <!-- Chat panel (hidden initially) -->
-    <div id="ai-chat-panel" style="display:none; margin-top:10px;">
-      <div id="ai-chat-header">
-        <div>Doctor (AI)</div>
-        <div>
-          <button id="ai-close" title="Close">✕</button>
+    <div id="dr-ai-panel" style="display:none;">
+      <!-- Header -->
+      <div id="dr-ai-header">
+        <div id="dr-ai-avatar">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9v1H4v6h16V10h-1V9c0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5v1H7V9c0-2.76 2.24-5 5-5zm-1 6h2v2h2v2h-2v2h-2v-2H9v-2h2v-2z" />
+          </svg>
         </div>
+        <div id="dr-ai-title">
+          <h4>Blood Bank Assistant</h4>
+          <span>Blood-Bridge Help & Information</span>
+        </div>
+        <div id="dr-ai-status-dot" title="Online"></div>
+        <button id="dr-ai-close-btn" aria-label="Close chat">✕</button>
       </div>
 
-      <div id="ai-chat-messages" aria-live="polite"></div>
-
-      <div style="padding:8px 10px;">
-        <div class="ai-small">This assistant gives general advice only. Not a replacement for professional care.</div>
+      <!-- Quick suggestion chips -->
+      <div id="dr-ai-suggestions">
+        <div class="dr-chip">🩸 Blood donation tips</div>
+        <div class="dr-chip">🤒 Fever symptoms</div>
+        <div class="dr-chip">💊 Iron deficiency</div>
+        <div class="dr-chip">🧬 Blood types</div>
+        <div class="dr-chip">🚑 Emergency first-aid</div>
       </div>
 
-      <div id="ai-chat-input-wrap">
-        <input id="ai-chat-input" placeholder="Type symptoms or ask health question..." />
-        <button id="ai-chat-send">Send</button>
+      <!-- Messages area -->
+      <div id="dr-ai-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+      <!-- Disclaimer -->
+      <div id="dr-ai-disclaimer">⚠️ AI advice only · Always consult a real doctor for medical decisions</div>
+
+      <!-- Input -->
+      <div id="dr-ai-input-row">
+        <input id="dr-ai-input" type="text" placeholder="Describe symptoms or ask a health question…" autocomplete="off"
+          aria-label="Chat input" />
+        <button id="dr-ai-send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
 
   <script>
     (function () {
-      // Elements
-      const toggle = document.getElementById('ai-chat-toggle');
-      const panel = document.getElementById('ai-chat-panel');
-      const closeBtn = document.getElementById('ai-close');
-      const messages = document.getElementById('ai-chat-messages');
-      const input = document.getElementById('ai-chat-input');
-      const send = document.getElementById('ai-chat-send');
+      'use strict';
 
-      // Open/close behavior
-      toggle.addEventListener('click', () => { panel.style.display = 'flex'; toggle.style.display = 'none'; setTimeout(() => input.focus(), 300); showBotWelcome(); });
-      closeBtn.addEventListener('click', () => { panel.style.display = 'none'; toggle.style.display = 'flex'; });
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send.click(); });
+      // ── DOM elements ──
+      const fab = document.getElementById('dr-ai-fab');
+      const badge = document.getElementById('dr-ai-badge');
+      const panel = document.getElementById('dr-ai-panel');
+      const closeBtn = document.getElementById('dr-ai-close-btn');
+      const msgsEl = document.getElementById('dr-ai-messages');
+      const input = document.getElementById('dr-ai-input');
+      const sendBtn = document.getElementById('dr-ai-send');
+      const chips = document.querySelectorAll('.dr-chip');
 
-      // Add message helper
-      function addMessage(text, from = 'bot') {
-        const el = document.createElement('div');
-        el.className = 'ai-msg ' + (from === 'user' ? 'user' : 'bot');
-        el.innerText = text;
-        messages.appendChild(el);
-        messages.scrollTop = messages.scrollHeight;
+      // ── State ──
+      let isTyping = false;
+
+      // ── Open / Close ──
+      fab.addEventListener('click', openChat);
+      closeBtn.addEventListener('click', closeChat);
+
+      function openChat() {
+        panel.style.display = 'flex';
+        fab.style.display = 'none';
+        badge.style.display = 'none';
+        if (history.length === 0) showWelcome();
+        setTimeout(() => input.focus(), 200);
       }
 
-      // Predefined simple Q&A map (customize easily)
-      const QA = [
-        { q: /^(hi|hello|hey|\bhey doctor\b)/i, a: "Hello! I can provide basic health advice. Describe your symptoms briefly (e.g., fever, headache, bleeding). If it's an emergency, call local emergency services." },
-        { q: /fever|temperature|hot|chills/i, a: "For fever: rest, stay hydrated, use paracetamol if needed. If temperature > 39°C or lasts more than 48 hours, see a doctor." },
-        { q: /headache|head pain/i, a: "For headache: rest, hydrate, avoid bright lights. If severe or with vision change / vomiting / unconsciousness, seek urgent care." },
-        { q: /bleed|bleeding|blood/i, a: "If bleeding heavily, apply direct pressure, elevate the limb, and seek emergency help immediately. For small cuts, clean with water and apply pressure and bandage." },
-        { q: /stomach|abdominal|stomachache/i, a: "For stomach pain: try light fluids and rest. If pain is severe, persistent, or with fever/vomiting, consult a doctor." },
-        { q: /covid|cough|sore throat/i, a: "For cough or sore throat: rest, fluids, warm salt gargles. If breathing is difficult or you have high fever, get medical attention." },
-        { q: /emergency|urgent|collapse|unconscious/i, a: "This sounds urgent. Please call your local emergency number or go to the nearest emergency department immediately." },
-        { q: /thank|thanks|thx/i, a: "You're welcome. If you have more questions, ask me." }
-      ];
-
-      // Default fallback reply
-      const FALLBACK = "I'm sorry, I don't have enough info. Try describing symptoms in one line (example: 'I have fever and headache'). For emergencies, contact local emergency services.";
-
-      // Simple function to find reply from QA
-      function getBotReply(text) {
-        if (!text || text.trim().length === 0) return "Please type your question.";
-        for (const item of QA) {
-          if (item.q.test(text)) return item.a;
-        }
-        return FALLBACK;
+      function closeChat() {
+        panel.style.display = 'none';
+        fab.style.display = 'flex';
+        badge.style.display = 'block';
       }
 
-      // Welcome message on first open
-      let welcomed = false;
-      function showBotWelcome() {
-        if (!welcomed) {
-          addMessage("Hello! I'm a virtual assistant. I can give basic medical advice and first-aid tips. Type your problem or symptom.", 'bot');
-          welcomed = true;
-        }
-      }
-
-      // Send handler
-      send.addEventListener('click', () => {
-        const text = input.value.trim();
-        if (!text) return;
-        addMessage(text, 'user');
-        input.value = '';
-        // Simulate typing delay
-        setTimeout(() => {
-          try {
-            // Replace this with API call later if needed
-            const reply = getBotReply(text);
-            addMessage(reply, 'bot');
-          } catch (err) {
-            addMessage('Sorry, something went wrong.', 'bot');
-          }
-        }, 600);
+      // ── Quick chips ──
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          input.value = chip.textContent.replace(/^[^\w]+/, '').trim();
+          sendMessage();
+        });
       });
 
-      // Optional: initial small hint message
-      // addMessage("Need help? Click here and ask me about symptoms or first-aid.", 'bot');
+      // ── Enter to send ──
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+      });
+      sendBtn.addEventListener('click', sendMessage);
+
+      // ── Welcome message ──
+      function showWelcome() {
+        addBotMessage(
+          "👋 Hello! I'm the **Blood Bank Assistant** from Blood-Bridge.\n\n" +
+          "I can help you with:\n" +
+          "• Blood donation eligibility & tips\n" +
+          "• Blood group types & compatibility\n" +
+          "• Iron deficiency & anemia\n" +
+          "• Common symptoms & first-aid\n" +
+          "• Nutrition for blood health\n\n" +
+          "Type your question below! 🩸"
+        );
+      }
+
+      // ── Send message ──
+      function sendMessage() {
+        const text = input.value.trim();
+        if (!text || isTyping) return;
+
+        addUserMessage(text);
+        input.value = '';
+        sendBtn.disabled = true;
+        showTyping();
+
+        fetch('/doctor_chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text })
+        })
+          .then(r => r.json())
+          .then(data => {
+            hideTyping();
+            const reply = data.reply || 'Sorry, I could not get a response.';
+            addBotMessage(reply);
+          })
+          .catch(err => {
+            hideTyping();
+            addBotMessage('⚠️ Network error. Please check your internet connection and try again.');
+            console.error('Dr. AI error:', err);
+          })
+          .finally(() => {
+            sendBtn.disabled = false;
+            input.focus();
+          });
+      }
+
+      // ── Add user message ──
+      function addUserMessage(text) {
+        const row = document.createElement('div');
+        row.className = 'dr-msg-row user';
+        row.innerHTML = `
+        <div class="dr-msg-avatar user-av">U</div>
+        <div>
+          <div class="dr-bubble user">${escHtml(text)}</div>
+          <div class="dr-timestamp">${timeNow()}</div>
+        </div>`;
+        msgsEl.appendChild(row);
+        scrollBottom();
+      }
+
+      // ── Add bot message (with simple markdown rendering) ──
+      function addBotMessage(text) {
+        isTyping = false;
+        const row = document.createElement('div');
+        row.className = 'dr-msg-row';
+        row.innerHTML = `
+        <div class="dr-msg-avatar">🩺</div>
+        <div>
+          <div class="dr-bubble bot">${renderMd(text)}</div>
+          <div class="dr-timestamp">${timeNow()}</div>
+        </div>`;
+        msgsEl.appendChild(row);
+        scrollBottom();
+      }
+
+      // ── Typing indicator ──
+      function showTyping() {
+        isTyping = true;
+        const el = document.createElement('div');
+        el.className = 'dr-msg-row';
+        el.id = 'dr-typing-row';
+        el.innerHTML = `
+        <div class="dr-msg-avatar">🩺</div>
+        <div class="dr-typing-bubble">
+          <div class="dr-dot"></div>
+          <div class="dr-dot"></div>
+          <div class="dr-dot"></div>
+        </div>`;
+        msgsEl.appendChild(el);
+        scrollBottom();
+      }
+
+      function hideTyping() {
+        const el = document.getElementById('dr-typing-row');
+        if (el) el.remove();
+      }
+
+      // ── Helpers ──
+      function scrollBottom() {
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+
+      function timeNow() {
+        const d = new Date();
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function escHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // Simple markdown-like renderer (bold, bullets, line-breaks)
+      function renderMd(text) {
+        let html = escHtml(text);
+        // Bold **text**
+        html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        // Bullet points starting with • or - or *
+        const lines = html.split('\n');
+        let inList = false;
+        const result = [];
+        for (let line of lines) {
+          if (/^[•\-\*]\s+/.test(line.trim())) {
+            if (!inList) { result.push('<ul>'); inList = true; }
+            result.push('<li>' + line.trim().replace(/^[•\-\*]\s+/, '') + '</li>');
+          } else {
+            if (inList) { result.push('</ul>'); inList = false; }
+            result.push(line || '<br>');
+          }
+        }
+        if (inList) result.push('</ul>');
+        return result.join('\n').replace(/\n<br>/g, '<br>').replace(/\n/g, '<br>');
+      }
+
+      // Hide badge after 4 seconds
+      setTimeout(() => {
+        if (badge) badge.style.display = 'none';
+      }, 4000);
 
     })();
   </script>
-  <!-- END: Easy AI Doctor Chatbox -->
+  <!-- END: Advanced AI Doctor Chatbot (Gemini AI) -->
 
 </body>
 
