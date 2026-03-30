@@ -1,86 +1,195 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block body %}
-	<!-- register -->
+<!-- 2026 Registration Page -->
+<section class="logins py-5">
+	<div class="container d-flex align-items-center justify-content-center"
+		style="min-height:calc(100vh - 80px);padding:40px 20px;">
+		<div class="w-100" style="max-width: 780px;">
 
+			<!-- Header -->
+			<div class="text-center mb-4">
+				<div
+					style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:18px;box-shadow:0 8px 32px rgba(192,57,43,0.4);margin-bottom:14px;">
+					<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"
+							fill="rgba(255,255,255,0.95)" />
+					</svg>
+				</div>
+				<h1
+					style="font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;color:rgba(192,57,43,0.9);letter-spacing:3px;text-transform:uppercase;margin:0;">
+					HealthBridge</h1>
+			</div>
 
-	<section class="logins py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-md-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Register Now</h3>
-			</div><hr/>
-			<div class="login px-sm-12" style="width:100%">
+			<!-- Register Card -->
+			<div
+				style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:48px 44px;box-shadow:0 24px 80px rgba(0,0,0,0.5),0 8px 32px rgba(192,57,43,0.15);position:relative;">
+
+				<!-- Top accent bar -->
+				<div
+					style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:28px 28px 0 0;">
+				</div>
+
+				<div class="text-center mb-4">
+					<span
+						style="display:block;color:var(--crimson-light);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;">Join
+						the Community</span>
+					<h2
+						style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.5px;margin:0;">
+						Create Account</h2>
+					<p style="color:var(--text-muted);font-size:0.88rem;margin-top:8px;">Register to donate or request
+						blood</p>
+				</div>
+
 				<form action="" method="post" enctype="multipart/form-data">
 					{% csrf_token %}
-					<div class="form-group row">
+
+					<!-- Row 1: Name -->
+					<div class="form-group row g-3 mb-3">
 						<div class="col-md-6">
-						<label>First Name</label>
-						<input type="text" class="form-control" name="fname" placeholder="First Name" required="">
+							<label for="reg-fname">
+								<i class="fas fa-user"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								First Name
+							</label>
+							<input type="text" id="reg-fname" class="form-control" name="fname" placeholder="First name"
+								required>
 						</div>
 						<div class="col-md-6">
-						<label>Last Name</label>
-						<input type="text" class="form-control" name="lname" placeholder="Last Name" required="">
-						</div>
-					</div>
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label>Username</label>
-						<input type="text" class="form-control" name="uname" placeholder="Username" required="">
-						</div>
-						<div class="col-md-6">
-						<label>Password</label>
-						<input type="password" class="form-control" name="pwd" placeholder="Password" required="">
-						</div>
-					</div>
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label>Email</label>
-						<input type="email" class="form-control" name="email" placeholder="Enter Email" required="">
-						</div>
-						<div class="col-md-6">
-						<label>Contact</label>
-						<input type="text" class="form-control" name="contact" placeholder="Enter Contact" required="">
-						</div>
-					</div>
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label>Date Of Birth</label>
-						<input type="date" class="form-control" name="dob" placeholder="" required="">
-						</div>
-						<div class="col-md-6">
-						<label>Image</label>
-						<input type="file" class="form-control" name="image" required="">
+							<label for="reg-lname">
+								<i class="fas fa-user"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Last Name
+							</label>
+							<input type="text" id="reg-lname" class="form-control" name="lname" placeholder="Last name"
+								required>
 						</div>
 					</div>
 
-					<div class="form-group row">
+					<!-- Row 2: Username + Password -->
+					<div class="form-group row g-3 mb-3">
 						<div class="col-md-6">
-						<label class="mb-2">Address</label>
-						<input type="text" class="form-control" name="add" id="password1" placeholder="Enter Address" required="">
+							<label for="reg-uname">
+								<i class="fas fa-at"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Username
+							</label>
+							<input type="text" id="reg-uname" class="form-control" name="uname"
+								placeholder="Choose a username" required>
 						</div>
 						<div class="col-md-6">
-						<label>Blood Group</label>
-						<div class="form-control">
-							<select name="group" class="form-control" style="margin-right:4%" required="">
-								<option>Choose your blood group</option>
+							<label for="reg-pwd">
+								<i class="fas fa-lock"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Password
+							</label>
+							<input type="password" id="reg-pwd" class="form-control" name="pwd"
+								placeholder="Create a password" required>
+						</div>
+					</div>
+
+					<!-- Row 3: Email + Contact -->
+					<div class="form-group row g-3 mb-3">
+						<div class="col-md-6">
+							<label for="reg-email">
+								<i class="fas fa-envelope"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Email Address
+							</label>
+							<input type="email" id="reg-email" class="form-control" name="email"
+								placeholder="your@email.com" required>
+						</div>
+						<div class="col-md-6">
+							<label for="reg-contact">
+								<i class="fas fa-phone"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Phone Number
+							</label>
+							<input type="text" id="reg-contact" class="form-control" name="contact"
+								placeholder="+91 9876543210" required>
+						</div>
+					</div>
+
+					<!-- Row 4: DOB + Photo -->
+					<div class="form-group row g-3 mb-3">
+						<div class="col-md-6">
+							<label for="reg-dob">
+								<i class="fas fa-calendar"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Date of Birth
+							</label>
+							<input type="date" id="reg-dob" class="form-control" name="dob" required>
+						</div>
+						<div class="col-md-6">
+							<label for="reg-image">
+								<i class="fas fa-camera"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Profile Photo
+							</label>
+							<input type="file" id="reg-image" class="form-control" name="image" accept="image/*"
+								required>
+						</div>
+					</div>
+
+					<!-- Row 5: Address + Blood Group -->
+					<div class="form-group row g-3 mb-4">
+						<div class="col-md-6">
+							<label for="reg-address">
+								<i class="fas fa-map-marker-alt"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Address
+							</label>
+							<input type="text" id="reg-address" class="form-control" name="add"
+								placeholder="Your full address" required>
+						</div>
+						<div class="col-md-6">
+							<label for="reg-blood">
+								<i class="fas fa-tint"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Blood Group
+							</label>
+							<select id="reg-blood" name="group" class="form-control" required>
+								<option value="">Select blood group</option>
 								{% for i in cat %}
-								<option value="{{i.id}}">{{i.name}}</option>
+								<option value="{{ i.id }}">{{ i.name }}</option>
 								{% endfor %}
 							</select>
-							
 						</div>
 					</div>
 
-					</div>
-					<button type="submit" class="btn btn-primary submit mt-4">Register</button>
-					<p class="text-center mt-5">
-						<a href="#">By clicking Register, I agree to your terms</a>
+					<!-- Submit -->
+					<button type="submit"
+						style="width:100%;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;padding:15px 32px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);letter-spacing:0.5px;">
+						<i class="fas fa-user-plus" style="margin-right:8px;"></i>
+						Create My Account
+					</button>
+
+					<p style="text-align:center;margin-top:20px;color:var(--text-muted);font-size:0.8rem;">
+						By creating an account, you agree to our <a href="#" style="color:var(--crimson-light);">Terms
+							of Service</a>
 					</p>
+
+					<div style="display:flex;align-items:center;gap:16px;margin:20px 0;">
+						<div style="flex:1;height:1px;background:var(--border-glass);"></div>
+						<span style="color:var(--text-muted);font-size:0.8rem;white-space:nowrap;">Already have an
+							account?</span>
+						<div style="flex:1;height:1px;background:var(--border-glass);"></div>
+					</div>
+
+					<a href="{% url 'login' %}"
+						style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 32px;border-radius:50px;border:1px solid rgba(192,57,43,0.3);color:var(--crimson-light);font-weight:600;font-size:0.9rem;font-family:'Outfit',sans-serif;transition:all 0.3s;text-decoration:none;background:transparent;">
+						<i class="fas fa-sign-in-alt"></i>
+						Sign In Instead
+					</a>
 				</form>
 			</div>
+
+			<p style="text-align:center;margin-top:24px;color:var(--text-muted);font-size:0.8rem;">
+				🩸 Your blood can save up to 3 lives. Join HealthBridge today.
+			</p>
 		</div>
-	</section>
-	<!-- //register -->
+	</div>
+</section>
 
 {% endblock %}

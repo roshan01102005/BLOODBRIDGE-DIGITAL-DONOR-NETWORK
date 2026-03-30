@@ -2,44 +2,99 @@
 {% load static %}
 {% block body %}
 
-<div class="container-fluid" style="width:90%;margin-top:8%">
-                    <div class="container-fluid">
-                        <h1 align="center" style="font-weight:bold;font-family : 'Monotype Corsiva' ; color : #E6120E ;margin-top:4%">View My Order</h1>
-                         </div><hr>
-                                <table id="example" class="display" style="width:100%">
-                                  <thead>
-                                    <tr>
-                                      <th>#</th>
-                                      <th>Full Name</th>
-                                      <th>Email</th>
-                                      <th>Contact</th>
-                                      <th>Blood Group</th>
-                                      <th>Order date</th>
-                                      <th>Status</th>
-                                      <th>Action</th>
+<div style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:#0a0b0f;">
+  <div class="container-fluid" style="max-width:1300px;padding:0 20px;">
 
-                                  </tr>
-                              </thead>
-                              <tbody>
-                              {% for i in data %}
-                                <tr>
-                                  <td>{{forloop.counter}}</td>
-                                  <td>{{i.user.user.first_name}} {{i.user.user.last_name}}</td>
-                                  <td>{{i.user.user.email}}</td>
-                                  <td>{{i.user.contact}}</td>
-                                  <td>{{i.blood_donation.blood_group.name}}</td>
-                                  <td>{{i.created}}</td>
-                                  <td>
-                                        <a href="{% url 'change_order_status' i.id %}" ><button class="btn btn-info" onclick="return confirm('Are you sure to change status?')">{{i.status}}</button></a>
-                                  </td>
-                                    
+    <!-- Page Header -->
+    <div
+      style="margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+      <div>
+        <span
+          style="display:block;font-size:0.72rem;color:var(--crimson-light);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Admin
+          Panel</span>
+        <h1
+          style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+          All Orders</h1>
+      </div>
+      <div
+        style="display:flex;align-items:center;gap:10px;padding:12px 20px;background:rgba(18,20,28,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:14px;">
+        <i class="fas fa-clipboard-list" style="color:var(--crimson-light);"></i>
+        <span style="font-size:0.85rem;color:var(--text-secondary);font-weight:500;">Total: <strong
+            style="color:var(--text-primary);">{{ data|length }}</strong> orders</span>
+      </div>
+    </div>
 
-                                    <td style="width:150px">
-                                      <a href="{% url 'delete_order' i.id %}" ><button class="btn btn-danger" onclick="return confirm('Are you sure?')"><i class="fa fa-trash-o"></i></button></a></td>
-                              </tr>
-                              {% endfor %}
-                          </tbody>
-                      </table>
-                  </div>
+    <!-- Table Card -->
+    <div
+      style="background:rgba(18,20,28,0.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.3);">
+      <div style="height:3px;background:linear-gradient(135deg,#c0392b,#8e1010);"></div>
+      <div style="padding:24px;">
+        <table id="example" class="display" style="width:100%">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Contact</th>
+              <th>Blood Group</th>
+              <th>Order Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>
+                <div style="font-weight:600;color:var(--text-primary);">{{ i.user.user.first_name }} {{
+                  i.user.user.last_name }}</div>
+              </td>
+              <td>{{ i.user.user.email }}</td>
+              <td>{{ i.user.contact }}</td>
+              <td>
+                <span
+                  style="background:rgba(192,57,43,0.15);border:1px solid rgba(192,57,43,0.3);border-radius:8px;padding:3px 10px;font-size:0.82rem;font-weight:700;color:#ff6b6b;font-family:'Outfit',sans-serif;">
+                  🩸 {{ i.blood_donation.blood_group.name }}
+                </span>
+              </td>
+              <td>{{ i.created }}</td>
+              <td>
+                <a href="{% url 'change_order_status' i.id %}"
+                  onclick="return confirm('Change order status for {{ i.user.user.first_name }}?')"
+                  style="text-decoration:none;">
+                  {% if i.status == "Completed" %}
+                  <span
+                    style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);border-radius:8px;padding:5px 14px;font-size:0.8rem;font-weight:700;color:#34d399;cursor:pointer;">
+                    <i class="fas fa-check-circle"></i> {{ i.status }}
+                  </span>
+                  {% elif i.status == "Processing" %}
+                  <span
+                    style="display:inline-flex;align-items:center;gap:5px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);border-radius:8px;padding:5px 14px;font-size:0.8rem;font-weight:700;color:#60a5fa;cursor:pointer;">
+                    <i class="fas fa-spinner"></i> {{ i.status }}
+                  </span>
+                  {% else %}
+                  <span
+                    style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:5px 14px;font-size:0.8rem;font-weight:700;color:#fcd34d;cursor:pointer;">
+                    <i class="fas fa-clock"></i> {{ i.status }}
+                  </span>
+                  {% endif %}
+                </a>
+              </td>
+              <td>
+                <a href="{% url 'delete_order' i.id %}" onclick="return confirm('Delete this order permanently?')"
+                  style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:10px;color:#f87171;font-size:0.82rem;font-weight:700;text-decoration:none;transition:all 0.2s;">
+                  <i class="fas fa-trash-alt"></i> Delete
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 {% endblock %}

@@ -1,65 +1,164 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block body %}
-<div class="map p-2" style="margin-top:6%;border:3px solid lightgray">
-		<iframe style="width:100%;height:400px" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.782761911858!2d77.46339231490936!3d23.250990984837905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c438fbf8a7929%3A0x5e347262325ca71!2sYCT%20Academy!5e0!3m2!1shi!2sin!4v1583523254326!5m2!1shi!2sin"
-	allowfullscreen></iframe>
 
-</div>
-	<div class="contact-w3l py-5" id="contact">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-sm-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-bl font-weight-bold">Contact Us</h3>
-			</div>
-			<div class="row pt-md-0">
-				<div class="col-lg-6 contact-agileits-w3layouts">
-					<h4 class="contact-title text-uppercase text-bl mb-sm-4 mb-3">Our Address</h4>
-					<h5 class="font-weight-light text-bl">If you have any questions about the services we provide simply use the
-						form below. We try and respond to all queries
-						and comments within 24 hours.</h5>
-					<div class="midd-contact my-xl-5 my-4 pl-4 border-left">
-						<h6 class="text-bl mb-2">Address & Direction:</h6>
-						<p>sed quia consequuntur magni dolores eos qui</p>
+<div style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:#0a0b0f;">
+	<div class="container" style="max-width:1100px;">
+
+		<!-- Page Header -->
+		<div style="text-align:center;margin-bottom:48px;">
+			<span
+				style="display:inline-block;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:50px;padding:6px 20px;font-size:0.75rem;font-weight:700;color:var(--crimson-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">
+				📍 Get In Touch
+			</span>
+			<h1
+				style="font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+				Contact Us</h1>
+			<p
+				style="color:var(--text-muted);font-size:0.95rem;margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;">
+				Have questions? Need help? We're here to assist you 24/7. Reach out and we'll get back to you within a
+				few hours.
+			</p>
+		</div>
+
+		<div class="row g-4">
+
+			<!-- Left: Contact Info -->
+			<div class="col-lg-4">
+
+				<!-- Info Cards -->
+				<div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+
+					<div
+						style="display:flex;align-items:center;gap:16px;padding:20px 22px;background:rgba(18,20,28,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:18px;backdrop-filter:blur(20px);transition:all 0.3s;">
+						<div
+							style="width:44px;height:44px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+							<i class="fas fa-map-marker-alt" style="color:var(--crimson-light);font-size:18px;"></i>
+						</div>
+						<div>
+							<div
+								style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">
+								Address</div>
+							<div style="font-size:0.9rem;color:var(--text-primary);font-weight:500;">123 Central Ave,
+								New York, USA</div>
+						</div>
 					</div>
-					<p class="para-agileits-w3layouts">
-						<i class="fa fa-map-marker pr-3"></i>462022 YCT Academy,Bhopal</p>
-					<p class="para-agileits-w3layouts my-sm-3 my-2">
-						<i class="fa fa-phone pr-3"></i>0123456789</p>
-					<p class="para-agileits-w3layouts">
-						<i class="fa fa-envelope-open pr-2"></i>
-						<a href="mailto:mail@example.com">info 1@example.com</a>
-					</p>
-				</div>
-				<div class="col-lg-6 regstr-r-w3-agileits mt-lg-0 mt-5">
-					<h4 class="contact-title text-uppercase text-bl mb-sm-4 mb-3">Get in Touch</h4>
-					<div class="form-bg-w3ls">
-						<form action="#" method="post">
-							<div class="form-group">
-								<input type="text" name="Name" class="form-control" placeholder="Name" required="">
+
+					<div
+						style="display:flex;align-items:center;gap:16px;padding:20px 22px;background:rgba(18,20,28,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:18px;backdrop-filter:blur(20px);">
+						<div
+							style="width:44px;height:44px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+							<i class="fas fa-phone" style="color:#60a5fa;font-size:18px;"></i>
+						</div>
+						<div>
+							<div
+								style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">
+								Phone</div>
+							<div style="font-size:0.9rem;color:var(--text-primary);font-weight:500;">+91 9999911111
 							</div>
-							<div class="form-group">
-								<input type="email" name="Email" class="form-control" placeholder="Email" required="">
-							</div>
-							<div class="form-group">
-								<input type="text" name="Subject" class="form-control" placeholder="Subject" required="">
-							</div>
-							<div class="form-group">
-								<textarea name="Message" class="form-control" placeholder="Message" required=""></textarea>
-							</div>
-							<button type="submit" class="button-w3layouts btn btn-primary text-uppercase">Submit</button>
-						</form>
+						</div>
+					</div>
+
+					<div
+						style="display:flex;align-items:center;gap:16px;padding:20px 22px;background:rgba(18,20,28,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:18px;backdrop-filter:blur(20px);">
+						<div
+							style="width:44px;height:44px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+							<i class="fas fa-envelope" style="color:#34d399;font-size:18px;"></i>
+						</div>
+						<div>
+							<div
+								style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">
+								Email</div>
+							<div style="font-size:0.9rem;color:var(--text-primary);font-weight:500;">
+								healthbridge@gmail.com</div>
+						</div>
+					</div>
+
+					<div
+						style="display:flex;align-items:center;gap:16px;padding:20px 22px;background:rgba(18,20,28,0.88);border:1px solid rgba(255,255,255,0.07);border-radius:18px;backdrop-filter:blur(20px);">
+						<div
+							style="width:44px;height:44px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+							<i class="fas fa-clock" style="color:#fcd34d;font-size:18px;"></i>
+						</div>
+						<div>
+							<div
+								style="font-size:0.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">
+								Support Hours</div>
+							<div style="font-size:0.9rem;color:var(--text-primary);font-weight:500;">24 / 7 — Always
+								Available</div>
+						</div>
 					</div>
 				</div>
+
+				<!-- Map -->
+				<div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);height:200px;">
+					<iframe
+						src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12097.433213460943!2d-74.0062269!3d40.7101282!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb89d1fe6bc499443!2sDowntown+Conference+Center!5e0!3m2!1smk!2sbg!4v1539943755621"
+						style="width:100%;height:100%;border:0;filter:invert(0.9) hue-rotate(180deg) brightness(0.75);"
+						allowfullscreen loading="lazy">
+					</iframe>
+				</div>
+
 			</div>
+
+			<!-- Right: Contact Form -->
+			<div class="col-lg-8">
+				<div
+					style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.3),0 8px 32px rgba(192,57,43,0.08);position:relative;">
+					<div
+						style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:24px 24px 0 0;">
+					</div>
+
+					<h3
+						style="font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:800;color:var(--text-primary);margin-bottom:28px;">
+						Send Us a Message
+					</h3>
+
+					<form action="#" method="post">
+						<div class="row g-3 mb-3">
+							<div class="col-md-6">
+								<label><i class="fas fa-user"
+										style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Your
+									Name</label>
+								<input type="text" name="Name" class="form-control" placeholder="John Doe" required>
+							</div>
+							<div class="col-md-6">
+								<label><i class="fas fa-envelope"
+										style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Email
+									Address</label>
+								<input type="email" name="Email" class="form-control" placeholder="john@example.com"
+									required>
+							</div>
+						</div>
+
+						<div class="form-group mb-3">
+							<label><i class="fas fa-tag"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Subject</label>
+							<input type="text" name="Subject" class="form-control" placeholder="How can we help?"
+								required>
+						</div>
+
+						<div class="form-group mb-4">
+							<label><i class="fas fa-comment-dots"
+									style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+								Message</label>
+							<textarea name="Message" class="form-control"
+								placeholder="Describe your question or concern in detail..." rows="5" required
+								style="resize:none;"></textarea>
+						</div>
+
+						<button type="submit"
+							style="display:inline-flex;align-items:center;gap:10px;padding:15px 36px;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);">
+							<i class="fas fa-paper-plane"></i>
+							Send Message
+						</button>
+					</form>
+				</div>
+			</div>
+
 		</div>
 	</div>
-	<!-- //contact -->
-	<!-- map -->
-
-	<!-- //map -->
+</div>
 
 {% endblock %}
-
-
-	<!-- page details -->

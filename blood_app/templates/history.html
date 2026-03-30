@@ -2,142 +2,115 @@
 {% load static %}
 {% block body %}
 
-<style>
-  body {font-family: Arial, Helvetica, sans-serif;}
-  
-  /* The Modal (background) */
-  .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    padding-top: 100px; /* Location of the box */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-  }
-  
-  /* Modal Content */
-  .modal-content {
-    position: relative;
-    background-color: #fefefe;
-    margin: auto;
-    margin-top:6%;
-    padding: 0;
-    border: 1px solid #888;
-    width: 60%;
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
-    -webkit-animation-name: animatetop;
-    -webkit-animation-duration: 0.4s;
-    animation-name: animatetop;
-    animation-duration: 0.4s
-  }
-  
-  /* Add Animation */
-  @-webkit-keyframes animatetop {
-    from {top:-300px; opacity:0} 
-    to {top:0; opacity:1}
-  }
-  
-  @keyframes animatetop {
-    from {top:-300px; opacity:0}
-    to {top:0; opacity:1}
-  }
-  
-  /* The Close Button */
-  .close {
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-  
-  .close:hover,
-  .close:focus {
-    color: #000;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  
-  .modal-header {
-    padding: 4px 16px;
-    background-color: #fff;
-    
-  }
-  
-  .modal-body {padding: 2px 16px;}
-  
-  .modal-footer {
-    padding: 2px 16px;
-    background-color: #fff;
-    
-  }
-  </style>
+<div style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:#0a0b0f;">
+  <div class="container" style="max-width:900px;">
 
-<div class="container-fluid" style="width:90%;margin-top:8%">
-                    <div class="container-fluid">
-                        <h1 align="center" style="font-weight:bold;font-family : 'Monotype Corsiva' ; color : #E6120E ;margin-top:4%">My History
-                          <!-- The Modal -->
-                          
+    <!-- Page Header -->
+    <div style="text-align:center;margin-bottom:40px;">
+      <span
+        style="display:inline-block;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:50px;padding:6px 20px;font-size:0.75rem;font-weight:700;color:var(--crimson-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">
+        📋 Activity Log
+      </span>
+      <h1
+        style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+        My History</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:10px;">Your blood donation and request activity</p>
+    </div>
 
-                        </h1>
-                        
-                         </div><hr>
-                                <table id="example" class="display" style="width:100%">
-                                  <thead>
-                                    <tr>
-                                      <th>#</th>
-                                      <th>Creation Date</th>
-                                      <th>Blood Group</th>
-                                      <th>Place</th>
-                                      <th>Purpose</th>
-                                  </tr>
-                              </thead>
-                              <tbody>
-                              {% for i in data %}
-                                <tr>
-                                  <td>{{forloop.counter}}</td>
-                                  <td>{{i.created}}</td>
-                                  <td>{{i.blood_group.name}}</td>
-                                  <td>{{i.place}}</td>
-                                  <td>{{i.purpose}}</td>
-                              </tr>
-                              {% endfor %}
-                          </tbody>
-                      </table>
-                  </div>
+    <!-- Stats Row -->
+    <div class="row g-3" style="margin-bottom:28px;">
+      <div class="col-md-4">
+        <div
+          style="text-align:center;padding:22px;background:rgba(18,20,28,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:18px;backdrop-filter:blur(20px);">
+          <div
+            style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;background:linear-gradient(135deg,#c0392b,#e74c3c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">
+            {{ data|length }}</div>
+          <div
+            style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;font-weight:600;">
+            Total Records</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div
+          style="text-align:center;padding:22px;background:rgba(18,20,28,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:18px;backdrop-filter:blur(20px);">
+          <div style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;color:#34d399;line-height:1;">🩸
+          </div>
+          <div
+            style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;font-weight:600;">
+            Blood Saved</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div
+          style="text-align:center;padding:22px;background:rgba(18,20,28,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:18px;backdrop-filter:blur(20px);">
+          <div style="font-size:1rem;font-weight:700;font-family:'Outfit',sans-serif;color:#60a5fa;line-height:1;">{{
+            request.user.username }}</div>
+          <div
+            style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;font-weight:600;">
+            Active Donor</div>
+        </div>
+      </div>
+    </div>
 
+    <!-- History Table -->
+    <div
+      style="background:rgba(18,20,28,0.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.3);">
+      <div style="height:3px;background:linear-gradient(135deg,#c0392b,#8e1010);"></div>
 
-<script>
-                    // Get the modal
-                    var modal = document.getElementById("myModal");
-                    
-                    // Get the button that opens the modal
-                    var btn = document.getElementById("myBtn");
-                    
-                    // Get the <span> element that closes the modal
-                    var span = document.getElementsByClassName("close")[0];
-                    
-                    // When the user clicks the button, open the modal 
-                    btn.onclick = function() {
-                      modal.style.display = "block";
-                    }
-                    
-                    // When the user clicks on <span> (x), close the modal
-                    span.onclick = function() {
-                      modal.style.display = "none";
-                    }
-                    
-                    // When the user clicks anywhere outside of the modal, close it
-                    window.onclick = function(event) {
-                      if (event.target == modal) {
-                        modal.style.display = "none";
-                      }
-                    }
-                    </script>
+      {% if data %}
+      <div style="padding:24px;">
+        <table id="example" class="display" style="width:100%">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Blood Group</th>
+              <th>Place / Location</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.created }}</td>
+              <td>
+                <span
+                  style="background:rgba(192,57,43,0.15);border:1px solid rgba(192,57,43,0.3);border-radius:8px;padding:3px 10px;font-size:0.82rem;font-weight:700;color:#ff6b6b;font-family:'Outfit',sans-serif;">
+                  🩸 {{ i.blood_group.name }}
+                </span>
+              </td>
+              <td>{{ i.place }}</td>
+              <td>
+                <span
+                  style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:3px 10px;font-size:0.82rem;font-weight:600;color:#34d399;">
+                  {{ i.purpose }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <!-- Empty State -->
+      <div style="text-align:center;padding:60px 40px;">
+        <div style="font-size:4rem;margin-bottom:16px;">🩸</div>
+        <h3
+          style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
+          No Activity Yet</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;max-width:360px;margin:0 auto 24px;">You haven't donated or
+          requested blood yet. Start your journey as a life-saver today!</p>
+        <a href="/donate_blood"
+          style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border-radius:50px;font-weight:700;font-size:0.9rem;text-decoration:none;font-family:'Outfit',sans-serif;box-shadow:0 4px 20px rgba(192,57,43,0.35);">
+          <i class="fas fa-heart"></i>
+          Donate Blood Now
+        </a>
+      </div>
+      {% endif %}
+    </div>
 
-
+  </div>
+</div>
 
 {% endblock %}

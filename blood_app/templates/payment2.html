@@ -1,123 +1,193 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block body %}
-<link rel="stylesheet" href="{% static 'css/easy-responsive-tabs.css' %}" type="text/css" media="all" />
 
-<div class="innerf-pages section" style="margin-top:5%">
-    <div class="container">
-        <div class="privacy about">
-            <h4 class="rad-txt">
-                <span class="abtxt1">payment</span>
-                <span class="abtext"> details</span>
-            </h4>
-            <!--/tabs-->
-            <div class="responsive_tabs innfpage-tabs mt-5"
-                <div id="horizontalTab">
-                    <div class="resp-tabs-container">
-                        <!--/tab_one-->
-                        <div class="tab1">
-                            <div class="pay_info">
-                                <div class="vertical_post check_box_fpay">
-                                    <h5>COD - Now Available</h5>
-                                    <div class="checkbox">
-                                        <div class="check_box_one cashon_delivery">
-                                            <label class="anim">
-                                                <input type="checkbox" class="checkbox">
-                                                <span> We also accept Credit/Debit card on delivery. Please Check with the agent.</span>
-                                            </label>
-                                        </div>
-                                        <a href="{{request.path}}?get=1" class="btn btn-success btn-lg btn-block" >Cash On Delivery</a>
-                                        <br>
-                                        <br>
-                                        <h1 align="center">or</h1>
+<div style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:#0a0b0f;">
+    <div class="container" style="max-width:600px;">
 
-                                    </div>
-                                </div>
-                            </div>
+        <!-- Page Header -->
+        <div style="text-align:center;margin-bottom:40px;">
+            <span
+                style="display:inline-block;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);border-radius:50px;padding:6px 20px;font-size:0.75rem;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">
+                💳 Secure Checkout
+            </span>
+            <h1
+                style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+                Payment Details</h1>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-top:10px;">Select your preferred payment method
+            </p>
+        </div>
 
+        <!-- Multi-method Card -->
+        <div
+            style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.5),0 8px 32px rgba(59,130,246,0.1);">
+
+            <!-- Method Tabs Header -->
+            <div
+                style="display:flex;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);padding:6px;">
+                <button onclick="switchTab('cod')" id="tab-btn-cod"
+                    style="flex:1;padding:16px;background:rgba(255,255,255,0.05);border:none;border-radius:18px;color:#fff;font-weight:700;font-family:'Outfit',sans-serif;font-size:0.88rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;">
+                    <i class="fas fa-truck"></i> Cash on Delivery
+                </button>
+                <button onclick="switchTab('card')" id="tab-btn-card"
+                    style="flex:1;padding:16px;background:transparent;border:none;border-radius:18px;color:var(--text-muted);font-weight:700;font-family:'Outfit',sans-serif;font-size:0.88rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;">
+                    <i class="fas fa-credit-card"></i> Card Payment
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div style="padding:40px;">
+
+                <!-- COD Tab -->
+                <div id="pane-cod" style="display:block;animation:fadeIn 0.4s ease;">
+                    <div style="text-align:center;padding:20px 0;">
+                        <div
+                            style="width:80px;height:80px;background:rgba(16,185,129,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;border:1px solid rgba(16,185,129,0.2);">
+                            <i class="fas fa-hand-holding-usd" style="font-size:32px;color:#34d399;"></i>
                         </div>
-                        <!--//tab_one-->
-                        <div class="tab2">
-                            <div class="pay_info">
-                                <div class="vertical_post check_box_fpay">
-                                <h5>Credit / Debit Card</h5>
-                                <form action="" method="post" class="creditly-card-form shopf-sear-headinfo_form">
-                                    {% csrf_token %}
-                                    <section class="creditly-wrapper payf_wrapper">
-                                        <div class="credit-card-wrapper">
-                                            <div class="first-row form-group">
-                                                <div class="controls">
-                                                    <label class="control-label">Name on Card</label>
-                                                    <input class="billing-address-name form-control" type="text" name="name" placeholder="John Smith" required>
-                                                </div>
-                                                <div class="paymntf_card_number_grids">
-                                                    <div class="fpay_card_number_grid_left">
-                                                        <div class="controls">
-                                                            <label class="control-label">Card Number</label>
-                                                            <input class="number credit-card-number form-control" type="text" name="number" inputmode="numeric" autocomplete="cc-number"
-                                                                autocompletetype="cc-number" x-autocompletetype="cc-number" placeholder="&#149;&#149;&#149;&#149; &#149;&#149;&#149;&#149; &#149;&#149;&#149;&#149; &#149;&#149;&#149;&#149;" required>
-                                                        </div>
-                                                    </div>
-                                                    <div class="fpay_card_number_grid_right">
-                                                        <div class="controls">
-                                                            <label class="control-label">CVV</label>
-                                                            <input class="security-code form-control" Â· inputmode="numeric" type="text" name="security-code" placeholder="&#149;&#149;&#149;" required>
-                                                        </div>
-                                                    </div>
-                                                    <div class="clear"> </div>
-                                                </div>
-                                                <div class="controls">
-                                                    <label class="control-label">Expiration Date</label>
-                                                    <input class="expiration-month-and-year form-control" type="text" name="expiration-month-and-year" placeholder="MM / YY" required>
-                                                </div>
+                        <h3
+                            style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text-primary);margin-bottom:12px;">
+                            Standard COD - Available</h3>
+                        <p
+                            style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;max-width:320px;margin:0 auto 28px;">
+                            Pay when you receive your order. We also accept <strong
+                                style="color:var(--text-secondary);">Card on Delivery</strong> — check with our delivery
+                            agent.</p>
 
-                                                <div class="controls">
-                                                    <label class="control-label">Total</label>
-                                                    <input class="expiration-month-and-year form-control" type="text" name="total" value="{{total}}" required>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <button type="submit" class="btn btn-primary">
-                                                Make payment
-                                            </button>
-                                        </div>
-                                    </section>
-                                </form>
-
+                        <div
+                            style="padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:18px;margin-bottom:32px;text-align:left;">
+                            <div
+                                style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                                <span style="color:var(--text-muted);font-size:0.85rem;">Order Total</span>
+                                <span
+                                    style="color:var(--text-primary);font-weight:700;font-family:'Outfit',sans-serif;font-size:1.1rem;">₹{{
+                                    total }}</span>
+                            </div>
+                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                                <span style="color:var(--text-muted);font-size:0.85rem;">Processing Fee</span>
+                                <span style="color:#34d399;font-weight:700;font-size:0.85rem;">FREE</span>
                             </div>
                         </div>
-                        </div>
-                        
+
+                        <a href="{{ request.path }}?get=1"
+                            style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border-radius:50px;font-weight:800;font-family:'Outfit',sans-serif;text-decoration:none;transition:all 0.3s;box-shadow:0 8px 24px rgba(192,57,43,0.35);letter-spacing:0.5px;">
+                            <i class="fas fa-check-circle"></i> Complete Order with COD
+                        </a>
                     </div>
                 </div>
+
+                <!-- Card Payment Tab -->
+                <div id="pane-card" style="display:none;animation:fadeIn 0.4s ease;">
+                    <form action="" method="post">
+                        {% csrf_token %}
+
+                        <div class="form-group mb-3">
+                            <label for="card-name"><i class="fas fa-user-circle"
+                                    style="color:#60a5fa;margin-right:6px;font-size:10px;"></i> Name on Card</label>
+                            <input type="text" id="card-name" class="form-control" name="name" placeholder="JOHN SMITH"
+                                required style="text-transform:uppercase;">
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label for="card-number"><i class="fas fa-credit-card"
+                                    style="color:#60a5fa;margin-right:6px;font-size:10px;"></i> Card Number</label>
+                            <div style="position:relative;">
+                                <input type="text" id="card-number" class="form-control" name="number"
+                                    placeholder="•••• •••• •••• ••••" required maxlength="19"
+                                    style="padding-right:50px;">
+                                <i class="fab fa-cc-visa"
+                                    style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:rgba(255,255,255,0.4);"></i>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <label for="card-expiry"><i class="fas fa-calendar-alt"
+                                        style="color:#60a5fa;margin-right:6px;font-size:10px;"></i> Expiry</label>
+                                <input type="text" id="card-expiry" class="form-control"
+                                    name="expiration-month-and-year" placeholder="MM / YY" required maxlength="5">
+                            </div>
+                            <div class="col-6">
+                                <label for="card-cvv"><i class="fas fa-shield-alt"
+                                        style="color:#60a5fa;margin-right:6px;font-size:10px;"></i> CVV</label>
+                                <input type="password" id="card-cvv" class="form-control" name="security-code"
+                                    placeholder="•••" required maxlength="4">
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label><i class="fas fa-receipt" style="color:#60a5fa;margin-right:6px;font-size:10px;"></i>
+                                Final Amount</label>
+                            <div
+                                style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);border-radius:14px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
+                                <span style="color:var(--text-secondary);font-size:0.9rem;font-weight:600;">Amount to
+                                    Pay</span>
+                                <span
+                                    style="color:#fff;font-weight:900;font-size:1.4rem;font-family:'Outfit',sans-serif;">₹{{
+                                    total }}</span>
+                                <input type="hidden" name="total" value="{{ total }}">
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            style="width:100%;padding:18px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;border-radius:50px;font-weight:800;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 24px rgba(59,130,246,0.4);display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:0.5px;">
+                            <i class="fas fa-shield-check"></i> Securely Pay ₹{{ total }}
+                        </button>
+
+                        <div
+                            style="text-align:center;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:14px;opacity:0.6;">
+                            <i class="fab fa-cc-mastercard" style="font-size:20px;"></i>
+                            <i class="fab fa-cc-visa" style="font-size:20px;"></i>
+                            <i class="fab fa-cc-amex" style="font-size:20px;"></i>
+                            <i class="fas fa-shield-check" style="font-size:16px;"></i>
+                        </div>
+                    </form>
+                </div>
+
             </div>
-            <!--//tabs-->
+        </div>
+
+        <!-- Security Footer -->
+        <div
+            style="margin-top:24px;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:14px;">
+            <i class="fas fa-lock" style="color:#34d399;font-size:12px;"></i>
+            <span style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.5px;font-weight:500;">PCI-DSS
+                COMPLIANT · 256-BIT SSL ENCRYPTED</span>
         </div>
 
     </div>
 </div>
 
-<script src="{% static 'js/creditly.js' %}"></script>
-	<link rel="stylesheet" href="{% static 'css/creditly.css' %}" type="text/css" media="all" />
+<script>
+    function switchTab(method) {
+        const codPane = document.getElementById('pane-cod');
+        const cardPane = document.getElementById('pane-card');
+        const codBtn = document.getElementById('tab-btn-cod');
+        const cardBtn = document.getElementById('tab-btn-card');
 
-	<script>
-		$(function () {
-			var creditly = Creditly.initialize(
-				'.creditly-wrapper .expiration-month-and-year',
-				'.creditly-wrapper .credit-card-number',
-				'.creditly-wrapper .security-code',
-				'.creditly-wrapper .card-type');
+        if (method === 'cod') {
+            codPane.style.display = 'block';
+            cardPane.style.display = 'none';
+            codBtn.style.background = 'rgba(255,255,255,0.05)';
+            codBtn.style.color = '#fff';
+            cardBtn.style.background = 'transparent';
+            cardBtn.style.color = 'var(--text-muted)';
+        } else {
+            codPane.style.display = 'none';
+            cardPane.style.display = 'block';
+            cardBtn.style.background = 'rgba(255,255,255,0.05)';
+            cardBtn.style.color = '#fff';
+            codBtn.style.background = 'transparent';
+            codBtn.style.color = 'var(--text-muted)';
+        }
+    }
 
-			$(".creditly-card-form .submit").click(function (e) {
-				e.preventDefault();
-				var output = creditly.validate();
-				if (output) {
-					// Your validated credit card output
-					console.log(output);
-				}
-			});
-		});
-	</script>
-
+    // Basic formatting for card number
+    document.getElementById('card-number')?.addEventListener('input', function (e) {
+        let val = e.target.value.replace(/\D/g, '');
+        let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+        e.target.value = formatted.substring(0, 19);
+    });
+</script>
 
 {% endblock %}

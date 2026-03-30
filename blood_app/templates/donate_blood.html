@@ -1,69 +1,143 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block body %}
-	<!-- register -->
-{% if error == "create" %}
-<script>
-    alert('Add a new Doctor Successfully');
-    window.location="{% url 'view_doctor' %}";
-</script>
-{% endif %}
 
+<div
+	style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:radial-gradient(ellipse at 30% 40%, rgba(192,57,43,0.07) 0%, transparent 55%), #0a0b0f;">
+	<div class="container" style="max-width:640px;">
 
-	<section class="logins py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-md-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Register for blood Donation</h3>
-			</div><hr/>
-			<div class="login px-sm-12" style="width:100%">
-				<form action="" method="post" enctype="multipart/form-data">
-					{% csrf_token %}
-					
-					<div class="form-group row">
-						<div class="col-md-6">
-                            <label>Username</label>
-                            <input type="text" class="form-control" name="username" placeholder="Username" value="{{request.user.username}}" required readonly>
-						</div>
-						<div class="col-md-6">
-                            <label>Email</label>
-                            <input type="email" class="form-control" name="email" placeholder="Enter Email" required="" value="{{request.user.email}}" readonly>
-                        </div>
+		<!-- Header -->
+		<div style="text-align:center;margin-bottom:40px;">
+			<span
+				style="display:inline-block;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:50px;padding:6px 20px;font-size:0.75rem;font-weight:700;color:var(--crimson-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">
+				🩸 Blood Donation
+			</span>
+			<h1
+				style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+				Donate Blood</h1>
+			<p
+				style="color:var(--text-muted);font-size:0.9rem;margin-top:10px;max-width:420px;margin-left:auto;margin-right:auto;">
+				Register as a blood donor and help save lives in your community. Your donation can save up to 3 lives.
+			</p>
+		</div>
+
+		<!-- Donation Card -->
+		<div
+			style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.4),0 8px 32px rgba(192,57,43,0.12);position:relative;overflow:hidden;">
+			<div
+				style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:28px 28px 0 0;">
+			</div>
+
+			<form action="" method="post" enctype="multipart/form-data">
+				{% csrf_token %}
+
+				<!-- Username + Email (readonly prefilled) -->
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label><i class="fas fa-user"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+							Username</label>
+						<input type="text" class="form-control" name="username" value="{{ request.user.username }}"
+							readonly style="opacity:0.6;cursor:not-allowed;">
 					</div>
-					
-					<div class="form-group row">
-						<div class="col-md-6">
-                            <label>Blood Group</label>
-                            <select name="group" class="form-control" style="margin-right:4%" required="">
-								<option>Choose your blood group</option>
-								{% for i in cat %}
-								<option value="{{i.id}}">{{i.name}}</option>
-								{% endfor %}
-							</select>
-						</div>
-                        <div class="col-md-6">
-                            <label>Place</label>
-                            <input type="text" class="form-control" name="place" placeholder="Enter Place" required>
-						</div>
+					<div class="col-md-6">
+						<label><i class="fas fa-envelope"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Email</label>
+						<input type="email" class="form-control" name="email" value="{{ request.user.email }}" readonly
+							style="opacity:0.6;cursor:not-allowed;">
 					</div>
-                    <br>
-					<div class="form-group row">
-						<div class="col-md-12">
-                            <input type="checkbox" name="mycheck" id="mycheck" required>
-                            <label class="mb-2">I certify that the information I am about to provided is true and complete to
-                                the best of my knowledge. I am aware that this self declaration statement is
-                                subject to review and verification and if such information has been falsified I
-                                may be terminated from this organisation.</label>
-						</div>
+				</div>
+
+				<!-- Blood Group + Place -->
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label><i class="fas fa-tint"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Blood
+							Group</label>
+						<select name="group" class="form-control" required>
+							<option value="">Select blood group</option>
+							{% for i in cat %}
+							<option value="{{ i.id }}">{{ i.name }}</option>
+							{% endfor %}
+						</select>
 					</div>
-					
-					<button type="submit" class="btn btn-primary submit mt-4">Register</button>
-				</form>
+					<div class="col-md-6">
+						<label><i class="fas fa-map-marker-alt"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Donation
+							Place</label>
+						<input type="text" class="form-control" name="place" placeholder="City / Area" required>
+					</div>
+				</div>
+
+				<!-- Info Banner -->
+				<div
+					style="background:rgba(192,57,43,0.08);border:1px solid rgba(192,57,43,0.2);border-radius:14px;padding:18px 20px;margin:24px 0;display:flex;gap:14px;align-items:flex-start;">
+					<i class="fas fa-heart"
+						style="color:var(--crimson-light);font-size:18px;flex-shrink:0;margin-top:2px;"></i>
+					<div style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">
+						<strong style="color:var(--text-primary);display:block;margin-bottom:4px;">Why donate
+							blood?</strong>
+						Blood is needed every 2 seconds. One donation can save up to 3 lives. Donated blood lasts only
+						42 days — the need is constant and ongoing.
+					</div>
+				</div>
+
+				<!-- Declaration Checkbox -->
+				<div
+					style="padding:20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:28px;">
+					<label
+						style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:0.85rem;color:var(--text-secondary);font-weight:400;line-height:1.6;">
+						<input type="checkbox" name="mycheck" id="mycheck" required
+							style="width:18px;height:18px;accent-color:#c0392b;margin-top:2px;flex-shrink:0;cursor:pointer;">
+						<span>I certify that the information I am about to provide is <strong
+								style="color:var(--text-primary);">true and complete</strong> to the best of my
+							knowledge. I am aware that this self-declaration statement is subject to review and
+							verification.</span>
+					</label>
+				</div>
+
+				<button type="submit"
+					style="width:100%;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;padding:16px 32px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:10px;">
+					<i class="fas fa-hand-holding-heart"></i>
+					Register as Donor
+				</button>
+			</form>
+		</div>
+
+		<!-- Impact Stats -->
+		<div class="row g-3" style="margin-top:24px;">
+			<div class="col-4">
+				<div
+					style="text-align:center;padding:18px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:16px;">
+					<div style="font-size:1.4rem;font-weight:900;font-family:'Outfit',sans-serif;color:#ff6b6b;">3</div>
+					<div
+						style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">
+						Lives Saved</div>
+				</div>
+			</div>
+			<div class="col-4">
+				<div
+					style="text-align:center;padding:18px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:16px;">
+					<div style="font-size:1.4rem;font-weight:900;font-family:'Outfit',sans-serif;color:#fcd34d;">56
+					</div>
+					<div
+						style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">
+						Days Between</div>
+				</div>
+			</div>
+			<div class="col-4">
+				<div
+					style="text-align:center;padding:18px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:16px;">
+					<div style="font-size:1.4rem;font-weight:900;font-family:'Outfit',sans-serif;color:#34d399;">15
+					</div>
+					<div
+						style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;">
+						Mins to Donate</div>
+				</div>
 			</div>
 		</div>
-	</section>
-	<!-- //register -->
 
-
+	</div>
+</div>
 
 {% endblock %}

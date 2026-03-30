@@ -2,28 +2,75 @@
 {% load static %}
 {% block body %}
 
-	<section class="logins py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-md-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Login Now</h3>
-			</div><hr/>
-			<div class="login px-sm-4 mx-auto mw-100 login-wrapper">
-				<form class="login-wrapper" action="" method="post">
-                    {% csrf_token %}
-					<div class="form-group">
-						<label>Username</label>
-						<input type="text" class="form-control" name="uname" placeholder="Enter Username" required="">
-						<small id="emailHelp" class="form-text text-muted">We'll never share your Detail with anyone else.</small>
-					</div>
-					<div class="form-group">
-						<label>Password</label>
-						<input type="password" class="form-control" name="pwd" placeholder="Enter Your Password" required="">
-					</div>
-					<button type="submit" class="btn btn-primary submit mt-4">Login</button>
-				</form>
+<div
+	style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:radial-gradient(ellipse at 60% 40%, rgba(192,57,43,0.08) 0%, transparent 60%), #0a0b0f;display:flex;align-items:center;justify-content:center;">
+	<div class="w-100" style="max-width:460px;">
+
+		<!-- Admin Badge -->
+		<div style="text-align:center;margin-bottom:32px;">
+			<div
+				style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:22px;box-shadow:0 8px 32px rgba(192,57,43,0.45);margin-bottom:14px;">
+				<i class="fas fa-shield-alt" style="font-size:30px;color:#fff;"></i>
 			</div>
+			<span
+				style="display:block;font-size:0.75rem;font-weight:700;color:var(--crimson-light);text-transform:uppercase;letter-spacing:3px;margin-bottom:8px;">Restricted
+				Area</span>
+			<h1
+				style="font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:-0.5px;margin:0;color:var(--text-primary);">
+				Admin Login</h1>
+			<p style="color:var(--text-muted);font-size:0.85rem;margin-top:8px;">HealthBridge Administration Panel</p>
 		</div>
-	</section>
+
+		<!-- Login Card -->
+		<div
+			style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.5),0 8px 32px rgba(192,57,43,0.2);position:relative;">
+			<div
+				style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:28px 28px 0 0;">
+			</div>
+
+			<!-- Security Notice -->
+			<div
+				style="background:rgba(192,57,43,0.07);border:1px solid rgba(192,57,43,0.18);border-radius:12px;padding:12px 16px;margin-bottom:28px;display:flex;align-items:center;gap:10px;">
+				<i class="fas fa-lock" style="color:var(--crimson-light);font-size:14px;flex-shrink:0;"></i>
+				<span
+					style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;font-weight:400;text-transform:none;letter-spacing:0;">Authorized
+					personnel only. This session is monitored and logged.</span>
+			</div>
+
+			<form action="" method="post">
+				{% csrf_token %}
+
+				<div class="form-group" style="margin-bottom:20px;">
+					<label for="admin-uname">
+						<i class="fas fa-user-shield"
+							style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+						Admin Username
+					</label>
+					<input type="text" id="admin-uname" class="form-control" name="uname"
+						placeholder="Enter admin username" required autocomplete="username">
+				</div>
+
+				<div class="form-group" style="margin-bottom:32px;">
+					<label for="admin-pwd">
+						<i class="fas fa-key" style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i>
+						Admin Password
+					</label>
+					<input type="password" id="admin-pwd" class="form-control" name="pwd"
+						placeholder="Enter admin password" required autocomplete="current-password">
+				</div>
+
+				<button type="submit"
+					style="width:100%;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;padding:16px 32px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.5px;">
+					<i class="fas fa-sign-in-alt"></i>
+					Access Admin Panel
+				</button>
+			</form>
+		</div>
+
+		<p style="text-align:center;margin-top:20px;color:var(--text-muted);font-size:0.78rem;">
+			🔒 Secure, encrypted connection. HealthBridge © 2026
+		</p>
+	</div>
+</div>
 
 {% endblock %}

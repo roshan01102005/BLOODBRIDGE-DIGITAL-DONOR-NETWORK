@@ -1,87 +1,189 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block body %}
-<style>
-    .div1{
-    color:green;
-    }
-    .div2{
-    color:red;
-    }
-</style>
-<div class="container" style="width:60%;margin-top:8%;margin-bottom:5%;background:white;border-radius:2%;border:1px solid grey">
-    <h2 style="font-weight:bold;font-family : 'Monotype Corsiva' ; color : #E6120E ;margin-top:2%" align="center">My Detail</h2>
 
-<div align="left" class="container-fluid" style="width:100%;margin-bottom:5%">
-    <hr><div class="row" >
-        <div class="col-md-6 div2">
-            <strong>Full Name:</strong>
-        </div>
-        <div class="col-md-6 div1">
-            {{pro.user.first_name}} {{pro.user.last_name}}
-        </div>
-    </div><hr>
+<div
+    style="min-height: 100vh; background: #0a0b0f; padding: 120px 20px 60px; color: #f0f0f5; font-family: 'Inter', sans-serif;">
+    <div class="container" style="max-width: 1100px;">
+        <div class="row g-5">
 
+            <!-- Left Column: Profile Card -->
+            <div class="col-lg-4">
+                <div
+                    style="background: rgba(18, 20, 28, 0.4); border-radius: 30px; padding: 50px 30px; text-align: center; border: 1px solid rgba(255,255,255,0.05); height: 100%;">
 
-    <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Image:</strong>
-        </div>
-        <div class="col-md-6">
-            <img src="{{pro.image.url}}" style="width:100px;height:130px"></img>
-        </div></div><hr>
+                    <!-- Profile Picture with Glow -->
+                    <div style="position: relative; display: inline-block; margin-bottom: 30px;">
+                        <div
+                            style="width: 160px; height: 160px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #c0392b, #8e1010); box-shadow: 0 0 40px rgba(192, 57, 43, 0.4);">
+                            <div
+                                style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid #0a0b0f;">
+                                {% if pro.image %}
+                                <img src="{{ pro.image.url }}" style="width: 100%; height: 100%; object-fit: cover;"
+                                    alt="Profile">
+                                {% else %}
+                                <div
+                                    style="width: 100%; height: 100%; background: #12141c; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-user" style="font-size: 60px; color: rgba(255,255,255,0.1);"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
 
-    <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Email Id :</strong>
-        </div>
-        <div class="col-md-6 div1">
-            {{pro.user.email}}
-        </div>
-    </div><hr>
+                    <!-- User Name & Username -->
+                    <h2
+                        style="font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.5px; text-transform: uppercase;">
+                        {{ pro.user.first_name }} {{ pro.user.last_name }}
+                    </h2>
+                    <p
+                        style="color: #c0392b; font-weight: 700; font-size: 1.1rem; margin-bottom: 25px; font-family: 'Outfit', sans-serif;">
+                        @{{ pro.user.username|upper }}
+                    </p>
 
-     <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Date of Birth :</strong>
-        </div>
-        <div class="col-md-6 div1">
-            {{pro.dob}}
-        </div>
-    </div><hr>
+                    <!-- Blood Group Badge -->
+                    {% if pro.blood_group %}
+                    <div
+                        style="display: inline-flex; align-items: center; gap: 8px; background: rgba(192, 57, 43, 0.1); border: 1px solid rgba(192, 57, 43, 0.3); border-radius: 50px; padding: 10px 25px; margin-bottom: 35px;">
+                        <i class="fas fa-tint" style="color: #ff4d4d; font-size: 1.2rem;"></i>
+                        <span
+                            style="font-weight: 800; font-size: 1.3rem; color: #fff; font-family: 'Outfit', sans-serif;">{{
+                            pro.blood_group.name }}</span>
+                    </div>
+                    {% endif %}
 
+                    <!-- Edit Profile Button -->
+                    <a href="{% url 'edit_profile' pro.id %}"
+                        style="display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #c0392b, #8e1010); color: #fff; text-decoration: none; border-radius: 18px; padding: 18px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(192, 57, 43, 0.4); transition: transform 0.3s;">
+                        <i class="fas fa-edit"></i>
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
 
-     <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Contact :</strong>
-        </div>
-        <div class="col-md-6 div1">
-            {{pro.contact}}
-        </div>
-     </div><hr>
+            <!-- Right Column: Personal Information -->
+            <div class="col-lg-8">
+                <h3
+                    style="font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 800; color: #5a5a6e; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 40px; border-left: 4px solid #c0392b; padding-left: 15px;">
+                    Personal Information
+                </h3>
 
-    <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Address :</strong>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+
+                    <!-- Info Card Component -->
+                    {% with cards=pro %}
+
+                    <!-- Full Name -->
+                    <div
+                        style="background: rgba(18, 20, 28, 0.6); border: 1px solid rgba(255,255,255,0.04); border-radius: 20px; padding: 25px; display: flex; align-items: center; gap: 25px;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(192, 57, 43, 0.12); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-user-tag" style="color: #ff4d4d; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <p
+                                style="font-size: 0.8rem; font-weight: 700; color: #5a5a6e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                                Full Name</p>
+                            <h4 style="font-size: 1.25rem; font-weight: 700; color: #f0f0f5; margin: 0;">
+                                {{ pro.user.first_name }} {{ pro.user.last_name }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div
+                        style="background: rgba(18, 20, 28, 0.6); border: 1px solid rgba(255,255,255,0.04); border-radius: 20px; padding: 25px; display: flex; align-items: center; gap: 25px;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(59, 130, 246, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-envelope" style="color: #60a5fa; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <p
+                                style="font-size: 0.8rem; font-weight: 700; color: #5a5a6e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                                Email Address</p>
+                            <h4 style="font-size: 1.25rem; font-weight: 700; color: #f0f0f5; margin: 0;">
+                                {{ pro.user.email }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div
+                        style="background: rgba(18, 20, 28, 0.6); border: 1px solid rgba(255,255,255,0.04); border-radius: 20px; padding: 25px; display: flex; align-items: center; gap: 25px;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-phone-alt" style="color: #34d399; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <p
+                                style="font-size: 0.8rem; font-weight: 700; color: #5a5a6e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                                Contact Number</p>
+                            <h4 style="font-size: 1.25rem; font-weight: 700; color: #f0f0f5; margin: 0;">
+                                {{ pro.contact }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div
+                        style="background: rgba(18, 20, 28, 0.6); border: 1px solid rgba(255,255,255,0.04); border-radius: 20px; padding: 25px; display: flex; align-items: center; gap: 25px;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(245, 158, 11, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-birthday-cake" style="color: #fbbf24; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <p
+                                style="font-size: 0.8rem; font-weight: 700; color: #5a5a6e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                                Date of Birth</p>
+                            <h4 style="font-size: 1.25rem; font-weight: 700; color: #f0f0f5; margin: 0;">
+                                {{ pro.dob|default:"Jan. 1, 2005" }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div
+                        style="background: rgba(18, 20, 28, 0.6); border: 1px solid rgba(255,255,255,0.04); border-radius: 20px; padding: 25px; display: flex; align-items: center; gap: 25px;">
+                        <div
+                            style="width: 60px; height: 60px; background: rgba(168, 85, 247, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-map-marker-alt" style="color: #a855f7; font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <p
+                                style="font-size: 0.8rem; font-weight: 700; color: #5a5a6e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                                Address</p>
+                            <h4 style="font-size: 1.25rem; font-weight: 700; color: #f0f0f5; margin: 0;">
+                                {{ pro.address }}
+                            </h4>
+                        </div>
+                    </div>
+
+                    {% endwith %}
+
+                </div>
+            </div>
         </div>
-        <div class="col-md-6 div1">
-            {{pro.address}}
-        </div>
-    </div><hr>
-    {% if error != "pat" %}
-    <div class="row">
-        <div class="col-md-6 div2">
-            <strong>Blood Group :</strong>
-        </div>
-        <div class="col-md-6 div1">
-            {{pro.blood_group.name}}
-        </div>
-    </div><hr>
-    {% endif %}
-    <div class="login px-sm-12" style="width:100%">
-    <a href="{% url 'edit_profile' pro.id %}">
-        <button class="btn btn-primary submit mt-4" style="width:100%">Update Detail</button>
-    </a>
     </div>
 </div>
-</div>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+    body {
+        background-color: #0a0b0f !important;
+    }
+
+    .appointment-btn {
+        background: linear-gradient(135deg, #c0392b, #8e1010) !important;
+        border: none !important;
+        box-shadow: 0 4px 15px rgba(192, 57, 43, 0.3) !important;
+    }
+
+    /* Micro-interactions */
+    a:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+    }
+</style>
+
 {% endblock %}

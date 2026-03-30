@@ -2,68 +2,122 @@
 {% load static %}
 {% block body %}
 
+<div
+	style="min-height:calc(100vh - 80px);padding:100px 20px 60px;background:radial-gradient(ellipse at 70% 30%, rgba(192,57,43,0.06) 0%, transparent 60%), #0a0b0f;">
+	<div class="container" style="max-width:780px;">
 
-
-	<section class="logins py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-md-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Update My Detail</h3>
-			</div><hr/>
-			<div class="login px-sm-12" style="width:100%">
-				<form action="" method="post" enctype="multipart/form-data">
-					{% csrf_token %}
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label>First Name</label>
-						<input type="text" class="form-control" value="{{data.user.first_name}}" name="fname" placeholder="First Name" required="">
-						</div>
-						<div class="col-md-6">
-						<label>Last Name</label>
-						<input type="text" class="form-control" value="{{data.user.last_name}}" name="lname" placeholder="Last Name" required="">
-						</div>
-					</div>
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label>Email</label>
-						<input type="email" class="form-control" value="{{data.user.email}}" name="email" placeholder="Enter Email" required="">
-						</div>
-						<div class="col-md-6">
-						<label>Contact</label>
-						<input type="text" class="form-control" name="contact" value="{{data.contact}}" placeholder="Enter Contact" required="">
-						</div>
-					</div>
-
-					<div class="form-group row">
-						<div class="col-md-12">
-						<label>Blood Group</label>
-							<select name="group" class="form-control" style="margin-right:4%" required="">
-								<option>Choose your blood group</option>
-								{% for i in cat %}
-								<option value="{{i.id}}" {% if data.blood_group.id == i.id %}selected{% endif %}>{{i.name}}</option>
-								{% endfor %}
-							</select>
-						</div>
-					</div>
-
-					<div class="form-group row">
-						<div class="col-md-6">
-						<label class="mb-2">Address</label>
-						<input type="text" class="form-control" value="{{data.address}}" name="add" id="password1" placeholder="Enter Address" required="">
-						</div>
-						<div class="col-md-4">
-						<label>Image</label>
-						<input type="file" class="form-control" name="image">
-						</div>
-                        <div class="col-md-2">
-						<img src="{{data.image.url}}" style="width:100%;height:150px">
-						</div>
-					</div>
-					<button type="submit" class="btn btn-primary submit mt-4">Update Detail</button>
-				</form>
-			</div>
+		<!-- Page Header -->
+		<div style="text-align:center;margin-bottom:40px;">
+			<span
+				style="display:inline-block;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.25);border-radius:50px;padding:6px 20px;font-size:0.75rem;font-weight:700;color:var(--crimson-light);text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">
+				Account Settings
+			</span>
+			<h1
+				style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin:0;color:var(--text-primary);">
+				Update Profile</h1>
 		</div>
-	</section>
-	<!-- //register -->
+
+		<!-- Edit Form Card -->
+		<div
+			style="background:rgba(18,20,28,0.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.08);border-radius:28px;padding:44px 40px;box-shadow:0 24px 80px rgba(0,0,0,0.4),0 8px 32px rgba(192,57,43,0.12);position:relative;">
+			<div
+				style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:28px 28px 0 0;">
+			</div>
+
+			<form action="" method="post" enctype="multipart/form-data">
+				{% csrf_token %}
+
+				<!-- Row 1: Name -->
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label><i class="fas fa-user"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> First
+							Name</label>
+						<input type="text" class="form-control" name="fname" value="{{ data.user.first_name }}"
+							placeholder="First Name" required>
+					</div>
+					<div class="col-md-6">
+						<label><i class="fas fa-user"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Last
+							Name</label>
+						<input type="text" class="form-control" name="lname" value="{{ data.user.last_name }}"
+							placeholder="Last Name" required>
+					</div>
+				</div>
+
+				<!-- Row 2: Email + Contact -->
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label><i class="fas fa-envelope"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Email
+							Address</label>
+						<input type="email" class="form-control" name="email" value="{{ data.user.email }}"
+							placeholder="your@email.com" required>
+					</div>
+					<div class="col-md-6">
+						<label><i class="fas fa-phone"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Contact
+							Number</label>
+						<input type="text" class="form-control" name="contact" value="{{ data.contact }}"
+							placeholder="Phone number" required>
+					</div>
+				</div>
+
+				<!-- Row 3: Blood Group -->
+				<div class="form-group mb-3">
+					<label><i class="fas fa-tint"
+							style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Blood Group</label>
+					<select name="group" class="form-control" required>
+						<option value="">Select blood group</option>
+						{% for i in cat %}
+						<option value="{{ i.id }}" {% if data.blood_group.id==i.id %}selected{% endif %}>{{ i.name }}
+						</option>
+						{% endfor %}
+					</select>
+				</div>
+
+				<!-- Row 4: Address + Image -->
+				<div class="row g-3 mb-4">
+					<div class="col-md-8">
+						<label><i class="fas fa-map-marker-alt"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Address</label>
+						<input type="text" class="form-control" name="add" value="{{ data.address }}"
+							placeholder="Your full address" required>
+					</div>
+					<div class="col-md-4">
+						<label><i class="fas fa-camera"
+								style="color:var(--crimson-light);margin-right:6px;font-size:10px;"></i> Profile
+							Photo</label>
+						<input type="file" class="form-control" name="image">
+					</div>
+				</div>
+
+				<!-- Current Image Preview -->
+				<div
+					style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:32px;">
+					<div
+						style="width:64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid rgba(192,57,43,0.3);flex-shrink:0;">
+						<img src="{{ data.image.url }}" style="width:100%;height:100%;object-fit:cover;"
+							alt="Current Profile">
+					</div>
+					<div>
+						<div
+							style="font-size:0.75rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;">
+							Current Avatar</div>
+						<div style="font-size:0.85rem;color:var(--text-secondary);">Leave photo field empty to keep
+							current image</div>
+					</div>
+				</div>
+
+				<button type="submit"
+					style="width:100%;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;padding:16px 32px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);display:flex;align-items:center;justify-content:center;gap:10px;">
+					<i class="fas fa-user-edit"></i>
+					Save Changes
+				</button>
+			</form>
+		</div>
+
+	</div>
+</div>
 
 {% endblock %}

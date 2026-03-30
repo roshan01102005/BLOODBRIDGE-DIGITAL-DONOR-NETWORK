@@ -46,3 +46,10 @@ db.sqlite3
 
 # Media files
 media/
+
+# Virtual Environments & Caches
+venv_old/
+
+# Ignore text files output
+*.txt
+!requirements.txt

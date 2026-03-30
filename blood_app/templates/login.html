@@ -3,38 +3,122 @@
 {% block body %}
 {% if error == "pat1" %}
 <script>
-    alert('logged in successfully');
-    window.location="{% url 'patient_home' %}";
+	window.location = "{% url 'patient_home' %}";
 </script>
 {% endif %}
 
+<!-- 2026 Login Page -->
+<section class="logins py-5">
+	<div class="container d-flex align-items-center justify-content-center" style="min-height:calc(100vh - 80px)">
+		<div class="w-100" style="max-width: 480px;">
 
-	<!-- login -->
-	<section class="logins py-5">
-		<div class="container py-xl-5 py-lg-3">
-			<div class="title-section mb-md-5 mb-4">
-				<h6 class="w3ls-title-sub"></h6>
-				<h3 class="w3ls-title text-uppercase text-dark font-weight-bold">Login Now</h3>
-			</div><hr/>
-			<div class="login px-sm-4 mx-auto mw-100 login-wrapper">
-				<form class="login-wrapper" action="" method="post">
-					{% csrf_token %}
-					<div class="form-group">
-						<label>Username</label>
-						<input type="text" class="form-control" name="uname" placeholder="Enter Username" required="">
-						<small id="emailHelp" class="form-text text-muted">We'll never share your Detail with anyone else.</small>
-					</div>
-					<div class="form-group">
-						<label>Password</label>
-						<input type="password" class="form-control" name="pwd" placeholder="Enter Your Password" required="">
-					</div>
-					<button type="submit" class="btn btn-primary submit mt-4">Login</button>
-					<p class="text-center mt-5">
-						<a href="{% url 'register' %}"> Don't have an Account?  Register here</a>
-					</p>
-				</form>
+			<!-- Logo Mark -->
+			<div class="text-center mb-4">
+				<div
+					style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;background:linear-gradient(135deg,#c0392b,#8e1010);border-radius:22px;box-shadow:0 8px 32px rgba(192,57,43,0.45);margin-bottom:16px;">
+					<svg width="38" height="38" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"
+							fill="rgba(255,255,255,0.95)" />
+					</svg>
+				</div>
+				<h1
+					style="font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;color:rgba(192,57,43,0.9);letter-spacing:3px;text-transform:uppercase;margin:0;">
+					HealthBridge</h1>
 			</div>
+
+			<!-- Login Card -->
+			<div class="login-wrapper">
+				<div class="title-section">
+					<p class="w3ls-title-sub">Welcome Back</p>
+					<h2 class="w3ls-title">Sign In</h2>
+					<p style="color:var(--text-muted);font-size:0.88rem;margin-top:8px;">Access your HealthBridge
+						account</p>
+				</div>
+
+				<form action="" method="post" id="login-form">
+					{% csrf_token %}
+
+					<div class="form-group">
+						<label for="login-username">
+							<i class="fas fa-user"
+								style="color:var(--crimson-light);margin-right:6px;font-size:11px;"></i>
+							Username
+						</label>
+						<input type="text" id="login-username" class="form-control" name="uname"
+							placeholder="Enter your username" required autocomplete="username">
+					</div>
+
+					<div class="form-group" style="margin-top:20px;">
+						<label for="login-password">
+							<i class="fas fa-lock"
+								style="color:var(--crimson-light);margin-right:6px;font-size:11px;"></i>
+							Password
+						</label>
+						<div style="position:relative;">
+							<input type="password" id="login-password" class="form-control" name="pwd"
+								placeholder="Enter your password" required autocomplete="current-password"
+								style="padding-right:50px!important;">
+							<button type="button" id="toggle-pw"
+								style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;padding:0;font-size:15px;transition:color 0.2s;">
+								<i class="fas fa-eye" id="pw-icon"></i>
+							</button>
+						</div>
+					</div>
+
+					<button type="submit" id="login-btn"
+						style="width:100%;margin-top:28px;background:linear-gradient(135deg,#c0392b,#8e1010);color:#fff;border:none;border-radius:50px;padding:15px 32px;font-size:0.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:all 0.3s;box-shadow:0 6px 24px rgba(192,57,43,0.4);letter-spacing:0.5px;">
+						<i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>
+						Sign In
+					</button>
+				</form>
+
+				<div style="display:flex;align-items:center;gap:16px;margin:28px 0;">
+					<div style="flex:1;height:1px;background:var(--border-glass);"></div>
+					<span style="color:var(--text-muted);font-size:0.8rem;white-space:nowrap;">New to
+						HealthBridge?</span>
+					<div style="flex:1;height:1px;background:var(--border-glass);"></div>
+				</div>
+
+				<a href="{% url 'register' %}"
+					style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 32px;border-radius:50px;border:1px solid var(--border-crimson);color:var(--crimson-light);font-weight:600;font-size:0.9rem;font-family:'Outfit',sans-serif;transition:all 0.3s;text-decoration:none;background:transparent;">
+					<i class="fas fa-user-plus"></i>
+					Create an Account
+				</a>
+			</div>
+
+			<p style="text-align:center;margin-top:24px;color:var(--text-muted);font-size:0.8rem;">
+				🩸 Every drop counts. Save a life today.
+			</p>
 		</div>
-	</section>
-	<!-- //login -->
+	</div>
+</section>
+
+<script>
+	// Toggle password visibility
+	const togglePw = document.getElementById('toggle-pw');
+	const pwInput = document.getElementById('login-password');
+	const pwIcon = document.getElementById('pw-icon');
+	if (togglePw) {
+		togglePw.addEventListener('click', () => {
+			const isHidden = pwInput.type === 'password';
+			pwInput.type = isHidden ? 'text' : 'password';
+			pwIcon.className = isHidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+			togglePw.style.color = isHidden ? 'var(--crimson-light)' : 'var(--text-muted)';
+		});
+	}
+	// Button hover effects
+	const loginBtn = document.getElementById('login-btn');
+	if (loginBtn) {
+		loginBtn.addEventListener('mouseenter', () => {
+			loginBtn.style.transform = 'translateY(-2px)';
+			loginBtn.style.boxShadow = '0 12px 36px rgba(192,57,43,0.55)';
+		});
+		loginBtn.addEventListener('mouseleave', () => {
+			loginBtn.style.transform = 'translateY(0)';
+			loginBtn.style.boxShadow = '0 6px 24px rgba(192,57,43,0.4)';
+		});
+	}
+</script>
+
 {% endblock %}

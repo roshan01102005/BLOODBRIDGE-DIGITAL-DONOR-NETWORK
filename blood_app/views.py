@@ -3,7 +3,9 @@ from email import message
 import imp
 import re
 import json
+import os
 import urllib.request
+import urllib.error
 from tokenize import group
 from unicodedata import category
 from django.shortcuts import render, redirect
@@ -12,6 +14,7 @@ from .models import *
 from django.contrib import messages
 from django.http import HttpResponse, HttpResponseRedirect, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from decouple import config
 
 # Create your views here.
 def Home(request):
@@ -287,7 +290,7 @@ def change_order_status(request,pid):
 CHAT_RULES = [
     {
         'keywords': ['hello', 'hi', 'hey', 'greet', 'good morning', 'good afternoon', 'good evening'],
-        'reply': "👋 Hello! Welcome to Blood-Bridge Blood Bank.\nI can help you with:\n• Blood donation information\n• Blood group compatibility\n• Eligibility to donate\n• Iron & nutrition tips\n• Emergency first-aid\nHow can I assist you today?"
+        'reply': "👋 Hello! Welcome to HealthBridge Blood Bank.\nI can help you with:\n• Blood donation information\n• Blood group compatibility\n• Eligibility to donate\n• Iron & nutrition tips\n• Emergency first-aid\nHow can I assist you today?"
     },
     {
         'keywords': ['donate', 'donation', 'donor', 'give blood'],
@@ -333,7 +336,7 @@ CHAT_RULES = [
 ]
 
 DEFAULT_REPLY = (
-    "🤔 I'm not sure about that specific question.\n\n"
+    " 🤔 I'm not sure about that specific question.\n\n"
     "I can help you with:\n"
     "• 🩸 Blood donation eligibility & tips\n"
     "• 🧬 Blood group types & compatibility\n"
